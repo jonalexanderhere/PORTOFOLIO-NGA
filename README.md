@@ -1,0 +1,61 @@
+# PORTOFOLIO-NGA
+
+Portofolio interaktif Naura Ghifari Azhar.
+
+Buka `Portofolio-Naura.html` langsung di browser untuk melihat versi luring. Semua font, model, ilustrasi, dan kode tersimpan di file itu.
+
+## Sumber profil
+
+[Portofolio Ghifari Azhar](https://www.ghifariazhar.my.id/) menjadi sumber biografi, rekam jejak, proyek, foto, dan tautan sosial. Nama lengkap mengikuti informasi yang diberikan pemilik. Bagian Alat Interaktif berisi dua demo lokal tambahan. Foto dan gambar proyek tersimpan di folder `public` sehingga tampil saat luring. Membuka tautan proyek dan media sosial memerlukan internet.
+
+## Interaksi
+
+- Saat membuka beranda, simulasi boot CRT berlangsung sekitar 2,35 detik. Tekan **Lewati intro**, gunakan keyboard, atau gulir untuk langsung masuk. Tautan langsung ke bagian lain dan mode pengurangan gerak melewati intro.
+- Transisi antarbagian memakai posisi gulir bawaan browser. Pada layar kecil, resolusi WebGL dibatasi dan dapat diturunkan jika beberapa bingkai terlambat.
+- Gulir dari halaman awal untuk mengikuti disket yang keluar dari komputer, membuka lapisan komponennya, lalu menyatu kembali di samping tombol arsip. Pilih **Gulir ke bawah** untuk memutar adegan otomatis. Gulir manual untuk mengambil alih.
+- Pilih **Sertifikat** untuk langsung membuka galeri. Saring menurut kategori, perbesar pratinjau, atau pindah dokumen dengan geser, tombol panah, dan keyboard.
+- Di bagian **Arsip prestasi**, pilih kategori dan gunakan panah untuk menelusuri tiga dokumen per halaman. Pilih **Lihat semua** untuk mencari nama, acara, atau tahun.
+- Saat halaman diam, objek 3D yang terlihat tetap bergerak perlahan. Animasi ini berhenti jika pengunjung mengaktifkan pengurangan gerak di perangkatnya.
+- Seret atau usap objek 3D dari bagian Tentang hingga Kontak untuk memutarnya. Setelah dilepas, objek kembali ke sudut semula. Ketukan singkat tetap membuka tautan atau menjalankan tombol. Judul bergerak saat masuk layar dan mengikuti pengaturan pengurangan gerak.
+- Kartu identitas, medali, map, dua laptop, chip, konektor, dan tombol **Send** bergerak mengikuti guliran. Arahkan kursor pada objek untuk mengubah sudut pandangnya.
+- Ketuk medali untuk memutarnya, map untuk melihat galeri, atau **Send** untuk membuka aplikasi email. Kedua laptop membuka proyek masing-masing.
+- Kartrid menampilkan monogram dari [Hunters](https://hunters-bice.vercel.app/). Pilih kartrid untuk membuka situs.
+- Pada **Playlist**, pilih kaset untuk memutar urutan enam lagu dari awal atau pilih satu judul. Pemutar YouTube baru dimuat sesudah interaksi. Tombol panah berpindah lagu dan tombol tutup menghentikan pemutaran. Untuk HTML yang dibuka langsung lewat `file://`, pilihan lagu membuka YouTube di tab baru. Musik membutuhkan internet.
+- Seret komputer untuk memutar. Gunakan tombol di bawahnya untuk kembali ke sudut semula.
+- Klik atau ketuk komputer untuk beralih antara tengkorak piksel, globe, dan sapaan.
+- Dengan keyboard, fokuskan komputer lalu gunakan panah kiri dan kanan, Enter, atau Home.
+- Tombol suara mengaktifkan efek audio buatan Web Audio. Secara bawaan suara mati.
+- WebGL 2 menampilkan model interaktif. Jika tidak tersedia, halaman menampilkan gambar model yang sama. Preferensi pengurangan gerak menghentikan animasi otomatis.
+
+## Arsip
+
+Galeri memuat 25 pratinjau dari dokumen yang diberikan pemilik. Data pribadi tertentu sudah ditutup. Hasil build hanya memuat gambar pratinjau, tanpa tautan ke Drive, dokumen asli, atau tombol unduh. Gambar yang tampil di browser tetap dapat disalin atau ditangkap layar.
+
+Pengakuan Maryland dan NTSB, Live Bug Bounty LappungCTF Vol. 3, serta peran penyusun soal SCTF 2026 dan ITC-TI Darmajaya mengikuti konfirmasi pemilik. Sertifikat LappungCTF Vol. 2 mencatat Juara 5 untuk edisi tersebut.
+
+## Menjalankan dan mengubah
+
+Gunakan Node.js 22.12+ atau 24. Jalankan `npm ci` saat pertama kali menyiapkan proyek dari kode sumber.
+
+| Perintah | Hasil |
+| --- | --- |
+| `npm run dev` | Server pengembangan lokal |
+| `npm run build` | Folder `dist` untuk dipublikasikan di alamat utama situs |
+| `npm run preview` | Pratinjau lokal hasil build |
+| `npm run standalone` | Perbarui `Portofolio-Naura.html` setelah mengedit kode |
+| `npm test` | Uji hasil build dengan Chrome lewat Playwright |
+| `node tests/boot.mjs` | Uji intro, tautan langsung, pendidikan, dan pengurangan gerak di port 5173 |
+| `node tests/phone-speed.mjs` | Ukur interval bingkai di Chrome dengan simulasi ponsel dan perender perangkat lunak |
+| `node tests/reel.mjs` | Uji animasi gulir di desktop dan ponsel dengan server pengembangan aktif pada port 5173 |
+| `node tests/objects.mjs` | Uji sepuluh objek, interaksi, serta tata letak di port 5173 |
+| `node tests/motion.mjs` | Bandingkan bingkai animasi saat halaman diam dan uji mode pengurangan gerak |
+| `node tests/music.mjs` | Uji playlist, tombol pemutar, dan tautan YouTube di port 5173 |
+| `node tests/offline.mjs` | Uji HTML tunggal tanpa koneksi |
+
+Edit teks dan kontak di `index.html`. Tampilan diatur oleh `src/style.css`, `src/effects.css`, dan `src/scroll.css`. Model 3D beserta gerak kameranya berada di `src/studio/`. Data galeri ada di `src/archive.js` dan gambar di `public/arsip/`. Setelah mengubah geometri komputer, jalankan `node tests/poster.mjs` saat server pengembangan aktif pada port 5173 untuk memperbarui gambar cadangan sebelum membuat build baru.
+
+Kedua demo ada di `src/demos.js`. Sidik Berkas menghitung SHA-256 di perangkat pengunjung untuk berkas hingga 50 MB. Anatomi URL menggunakan parser bawaan browser tanpa membuka tautan. Keduanya bekerja tanpa server aplikasi.
+
+Model bagian bawah dibuat dalam `src/studio/models.js`. Satu perender WebGL di `src/studio/exhibits.js` dipakai bersama untuk sepuluh model. Ukuran tampilnya diatur di `src/objects.css`. Jika model atau foto berubah, jalankan `node tests/illustrations.mjs` saat server pengembangan aktif untuk memperbarui gambar cadangan di `src/posters/` sebelum membuat build. Daftar lagu ada di `src/music.js`, latar bergerak di `src/waves.js`, dan desain Hall of Fame, Hunters, serta playlist di `src/experience.css`.
+
+Lisensi Three.js dan font disertakan di `public/LICENSES.txt` serta di dalam file HTML luring.
