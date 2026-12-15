@@ -1,0 +1,78 @@
+/* The view timeline measures the untransformed panel, so turning a model
+   or reversing the scroll cannot change the point where a transition starts. */
+@media (prefers-reduced-motion: no-preference) {
+  .depth-panel {
+    --lens: max(1050px, 135vw);
+    --bank: 10deg;
+    --pitch: 19deg;
+    --depth: -175px;
+  }
+  .depth-panel[data-side='right'] {
+    --bank: -10deg;
+  }
+  .depth-panel[data-side='center'] {
+    --bank: 0deg;
+    --pitch: 24deg;
+  }
+  .motion .chapter > div {
+    transform-origin: left center;
+    transform: perspective(1200px) translateZ(calc((var(--arrive) - 1) * 230px))
+      rotateY(calc((1 - var(--arrive)) * 32deg));
+  }
+  @supports (animation-timeline: view()) and (animation-range: entry-crossing 0% entry-crossing 42vh) {
+    .depth-panel {
+      animation:
+        depth-arrive linear,
+        depth-depart linear;
+      animation-timeline: view(block), view(block);
+      animation-range:
+        entry-crossing 0% entry-crossing 42vh,
+        exit-crossing calc(100% - 26vh) exit-crossing 100%;
+    }
+  }
+  @supports (animation-timeline: view()) and (animation-range: exit-crossing 70% exit-crossing 100%) {
+    .sequence:not(.motion) .intro {
+      --lens: 1100px;
+      --pitch: 21deg;
+      --depth: -140px;
+      --bank: 9deg;
+      animation: depth-depart linear;
+      animation-timeline: view(block);
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+    footer .depth-panel {
+      animation-range:
+        entry 0% entry 50%,
+        exit-crossing 70% exit-crossing 100%;
+    }
+  }
+  @keyframes depth-arrive {
+    from {
+      transform-origin: 50% 0%;
+      transform: perspective(var(--lens)) translateZ(var(--depth)) rotateX(calc(-1 * var(--pitch)))
+        rotateY(var(--bank));
+    }
+    to {
+      transform-origin: 50% 0%;
+      transform: perspective(var(--lens)) translateZ(0) rotateX(0deg) rotateY(0deg);
+    }
+  }
+  @keyframes depth-depart {
+    from {
+      transform-origin: 50% 100%;
+      transform: perspective(var(--lens)) translateZ(0) rotateX(0deg) rotateY(0deg);
+    }
+    to {
+      transform-origin: 50% 100%;
+      transform: perspective(var(--lens)) translateZ(var(--depth)) rotateX(var(--pitch))
+        rotateY(calc(-1 * var(--bank)));
+    }
+  }
+}
+@media (max-width: 700px) {
+  .depth-panel {
+    --lens: 780px;
+    --depth: -108px;
+    --pitch: 14deg;
+  }
+}

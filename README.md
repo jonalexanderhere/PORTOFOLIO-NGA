@@ -10,7 +10,7 @@ Buka `Portofolio-Naura.html` langsung di browser untuk melihat versi luring. Sem
 
 ## Interaksi
 
-Urutan boot, judul, transisi gulir, panel profil, partikel dan arsip memakai `src/sequence.js`. Posisi kamera mengikuti progres gulir. Gerakan model mengikuti kontrol pengunjung.
+Urutan boot, judul, transisi gulir, panel profil, partikel dan arsip memakai `src/sequence.js`. Transisi perspektif di setiap bagian mengikuti arah gulir melalui `src/transitions.css`. Peramban tanpa dukungan linimasa gulir memakai animasi masuk berbasis waktu. Posisi kamera mengikuti progres gulir. Gerakan model mengikuti kontrol pengunjung.
 
 
 - Seret model ke segala arah untuk melihatnya 360°. Model mempertahankan sudut saat dilepas. Gunakan tombol panah atau Home ketika objek difokuskan. Pilih **Reset 3D** di beranda untuk memulihkan semua sudut.
@@ -53,6 +53,7 @@ Gunakan Node.js 22.12+ atau 24. Jalankan `npm ci` saat pertama kali menyiapkan p
 | `node tests/phone-speed.mjs` | Ukur interval bingkai di Chrome dengan simulasi ponsel dan perender perangkat lunak |
 | `node tests/reel.mjs` | Uji animasi gulir di desktop dan ponsel dengan server pengembangan aktif pada port 5173 |
 | `node tests/objects.mjs` | Uji sepuluh objek, interaksi, serta tata letak di port 5173 |
+| `node tests/transitions.mjs` | Uji perspektif dua arah, posisi baca, dialog, dan pengurangan gerak di port 5173 |
 | `node tests/motion.mjs` | Bandingkan bingkai animasi saat halaman diam dan uji mode pengurangan gerak |
 | `node tests/monitor.mjs` | Uji pemutar simulasi, sinkronisasi LRC, dan spektrogram dengan nada uji |
 | `node tests/music.mjs` | Uji playlist, tombol pemutar, dan tautan YouTube di port 5173 |

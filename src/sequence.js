@@ -90,7 +90,15 @@ if (!intro.hidden) {
     ],
     ...Array.from(document.querySelectorAll('header,.role,h1 span,.location,.bottom'), (el, i) => [
       el,
-      lift,
+      el.matches('h1 span')
+        ? [
+            {
+              opacity: 0,
+              transform: 'perspective(950px) translateZ(-125px) rotateX(-48deg) rotateY(12deg)',
+            },
+            { opacity: 1, transform: 'perspective(950px) translateZ(0) rotateX(0deg) rotateY(0deg)' },
+          ]
+        : lift,
       2130 + i * 58,
       580,
     ]),
