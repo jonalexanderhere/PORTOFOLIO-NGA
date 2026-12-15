@@ -1,3 +1,4 @@
+import { loadLyrics, playback, closeMonitor } from './monitor'
 const tracks = [
   ['8yoaQTyzHrU', 'Negoro Angin', 'Nayla Fardila · Thailand Edit by 0landrys'],
   ['V6cQ4LyvOgg', '1000X', 'Ghea Indrawari'],
@@ -27,6 +28,7 @@ function select(i) {
   status.textContent = 'Pilihan saat ini — ' + tracks[i][1]
 }
 function dismiss() {
+  closeMonitor()
   clearTimeout(timeout)
   player?.destroy?.()
   player = null
@@ -38,6 +40,7 @@ function dismiss() {
   status.textContent = ''
 }
 function unavailable() {
+  closeMonitor()
   clearTimeout(timeout)
   status.textContent = 'Jika pemutar tidak tersedia, buka lagu langsung di YouTube.'
 }
@@ -54,6 +57,7 @@ function attach() {
       },
       onStateChange(e) {
         if (active !== frame) return
+        playback(null)
         if (e.data === 0) {
           select((current + 1) % tracks.length)
           e.target.loadVideoById(tracks[current][0])
@@ -63,6 +67,8 @@ function attach() {
           const id = new URL(e.target.getVideoUrl()).searchParams.get('v')
           const index = tracks.findIndex((row) => row[0] === id)
           if (index !== -1) select(index)
+          loadLyrics(tracks[current], e.target.getDuration())
+          playback(() => e.target.getCurrentTime())
         }
       },
       onError() {
@@ -79,6 +85,8 @@ function start(i) {
   }
   dismiss()
   select(index)
+  $('#lyrics').textContent = 'Lirik akan tampil saat lagu diputar.'
+  $('#stamp').textContent = '00:00'
   tape.hidden = true
   deck.hidden = false
   const id = tracks[index][0]
@@ -88,6 +96,7 @@ function start(i) {
     autoplay: '1',
     playsinline: '1',
     rel: '0',
+    cc_load_policy: '1',
   })
   frame = document.createElement('iframe')
   frame.title = 'Playlist Naura di YouTube'
@@ -137,4 +146,5 @@ $('#stop-music').onclick = () => {
   dismiss()
   tape.focus({ preventScroll: true })
 }
-if (file) status.textContent = 'Dalam versi offline, pilih lagu untuk membukanya di YouTube. Perlu internet.'
+if (file)
+  status.textContent = 'Dalam versi offline, pilih lagu untuk membukanya di YouTube. Perlu internet.'

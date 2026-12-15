@@ -8,6 +8,7 @@ import './music'
 import './waves'
 import './kinetic'
 import './fx'
+import './edition.css'
 import { play } from './audio'
 
 const $ = (selector) => document.querySelector(selector)

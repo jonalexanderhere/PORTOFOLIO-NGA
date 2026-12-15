@@ -39,33 +39,4 @@
   .pass.live:not(:has(.poster)) {
     margin-bottom: 1.5rem;
   }
-  .section .eyebrow.anim-in:not(.waiting)::before {
-    animation: marker-in 0.85s cubic-bezier(0.16, 0.84, 0.23, 1) both;
-  }
-  @keyframes marker-in {
-    0% {
-      transform: translateX(-12px) rotate(-115deg) scale(0.1);
-    }
-    65% {
-      transform: rotate(12deg) scale(1.3);
-    }
-    100% {
-      transform: none;
-    }
-  }
-  .bio .paragraph.anim-in {
-    transition-delay: 0.15s;
-  }
-  .bio .paragraph + .paragraph.anim-in {
-    transition-delay: 0.24s;
-  }
-  .section .eyebrow.anim-in {
-    transition:
-      letter-spacing 0.85s,
-      opacity 0.6s,
-      translate 0.7s;
-  }
-  .section .eyebrow.waiting {
-    letter-spacing: 0.17em;
-  }
 }

@@ -10,12 +10,21 @@ try {
   const url = process.argv[2] || 'http://127.0.0.1:5173/'
   await page.goto(url, { waitUntil: 'domcontentloaded' })
   assert.ok(await page.locator('#boot').isVisible())
-  await page.waitForTimeout(1200)
+  await page.waitForFunction(
+    () => parseInt(document.querySelector('#boot output').textContent) > 10,
+    null,
+    { timeout: 3600 },
+  )
   await page.screenshot({ path: '.test/boot.png' })
   await page.locator('#boot').waitFor({ state: 'hidden', timeout: 3200 })
   await page.locator('#tentang').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
   await page.waitForTimeout(1300)
   await page.screenshot({ path: '.test/edu.png' })
+  assert.deepEqual(await page.locator('.affiliations dd').allTextContents(), [
+    'PhoenixCySec',
+    'Inspira Tech',
+    'Lampung CySec',
+  ])
   assert.match(await page.locator('.education').textContent(), /Universitas Teknokrat Indonesia/)
   await page
     .locator('.education')

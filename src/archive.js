@@ -1,3 +1,4 @@
+import { sequence, cascade } from './sequence'
 const categories = ['Semua', 'Penghargaan', 'Sertifikasi', 'Partisipasi']
 const records = [
   [23, 1, 'NASA', 'Letter of Appreciation · 2026'],
@@ -34,7 +35,7 @@ const paper = $('.paper')
 const img = paper.querySelector('img')
 const zoom = $('.image-zoom')
 const embedded = JSON.parse($('#archive-data')?.textContent || 'null')
-const getImage = (id) => embedded?.[id] || '/arsip/' + String(id).padStart(2, '0') + '.webp'
+export const getImage = (id) => embedded?.[id] || '/arsip/' + String(id).padStart(2, '0') + '.webp'
 let selected = records,
   at = 0
 function zoomTo(value) {
@@ -54,6 +55,7 @@ function show(i) {
     String(at + 1).padStart(2, '0') + ' / ' + String(selected.length).padStart(2, '0')
   zoomTo(false)
   if (!viewer.open) viewer.showModal()
+  cascade([img])
 }
 function card(record, featured = false) {
   const [id, , title, issuer] = record
@@ -111,6 +113,7 @@ function renderShelf(n) {
   const first = page * 3
   const visible = shelfItems.slice(first, first + 3)
   $('.picks').replaceChildren(...visible.map((r) => card(r, true)))
+  if (n || shelfTabs.contains(document.activeElement)) cascade($('.picks').children)
   $('.picks').scrollLeft = 0
   $('.shelf-foot span').textContent =
     first + 1 + '–' + (first + visible.length) + ' / ' + shelfItems.length + ' dokumen'
@@ -135,7 +138,34 @@ for (const opener of document.querySelectorAll('[data-archive]')) {
     event.preventDefault()
     search.value = ''
     filter(0)
+    const source = opener.getBoundingClientRect()
     library.showModal()
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const folder = opener.matches('[data-model="folder"]')
+      const x = folder ? source.left + source.width / 2 : innerWidth / 2
+      const y = folder ? source.top + source.height * 0.42 : innerHeight * 0.76
+      const cards = [...grid.children].map((el) => [el, el.getBoundingClientRect()])
+      sequence(
+        cards.map(([el, r], i) => {
+          const dx = x - r.left - r.width / 2,
+            dy = y - r.top - r.height / 2
+          return [
+            el,
+            [
+              {
+                transform:
+                  'translate(' + dx + 'px,' + dy + 'px) scale(.14) rotate(' + ((i % 5) - 2) * 8 + 'deg)',
+                opacity: 0,
+              },
+              { opacity: 1, offset: 0.34 },
+              { transform: 'none', opacity: 1 },
+            ],
+            i * 22,
+            670,
+          ]
+        }),
+      )
+    }
     grid.scrollTop = 0
   })
 }

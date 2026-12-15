@@ -10,20 +10,22 @@ Buka `Portofolio-Naura.html` langsung di browser untuk melihat versi luring. Sem
 
 ## Interaksi
 
-- Tombol **360°** di beranda mengatur rotasi otomatis komputer, disket, dan model lain. Putaran memiliki jeda agar detail depan terbaca. Jika preferensi pengurangan gerak aktif, gunakan tombol ini untuk menyalakan gerakan 3D secara manual.
+Urutan boot, judul, transisi gulir, panel profil, partikel dan arsip memakai `src/sequence.js`. Posisi kamera mengikuti progres gulir. Gerakan model mengikuti kontrol pengunjung.
+
+
+- Seret model ke segala arah untuk melihatnya 360°. Model mempertahankan sudut saat dilepas. Gunakan tombol panah atau Home ketika objek difokuskan. Pilih **Reset 3D** di beranda untuk memulihkan semua sudut.
 - Pilih **Suara** untuk mendengar efek mekanis dan elektronik ketika objek diputar, disket keluar, arsip dibuka, atau bagian baru muncul. Efek suara dibuat di browser dan terpisah dari playlist YouTube.
 
-- Saat membuka beranda, simulasi boot CRT berlangsung sekitar 2,35 detik. Tekan **Lewati intro**, gunakan keyboard, atau gulir untuk langsung masuk. Tautan langsung ke bagian lain dan mode pengurangan gerak melewati intro.
+- Saat membuka beranda, simulasi boot CRT berlangsung sekitar 2,25 detik. Tekan **Lewati intro**, gunakan keyboard, atau gulir untuk langsung masuk. Tautan langsung ke bagian lain dan mode pengurangan gerak melewati intro.
 - Transisi antarbagian memakai posisi gulir bawaan browser. Pada layar kecil, resolusi WebGL dibatasi dan dapat diturunkan jika beberapa bingkai terlambat.
 - Gulir dari halaman awal untuk mengikuti disket yang keluar dari komputer, membuka lapisan komponennya, lalu menyatu kembali di samping tombol arsip. Pilih **Gulir ke bawah** untuk memutar adegan otomatis. Gulir manual untuk mengambil alih.
 - Pilih **Sertifikat** untuk langsung membuka galeri. Saring menurut kategori, perbesar pratinjau, atau pindah dokumen dengan geser, tombol panah, dan keyboard.
-- Di bagian **Arsip prestasi**, pilih kategori dan gunakan panah untuk menelusuri tiga dokumen per halaman. Pilih **Lihat semua** untuk mencari nama, acara, atau tahun.
-- Saat halaman diam, objek 3D yang terlihat tetap bergerak perlahan. Animasi ini berhenti jika pengunjung mengaktifkan pengurangan gerak di perangkatnya.
-- Seret atau usap objek 3D dari bagian Tentang hingga Kontak untuk memutarnya. Setelah dilepas, objek kembali ke sudut semula. Ketukan singkat tetap membuka tautan atau menjalankan tombol. Judul bergerak saat masuk layar dan mengikuti pengaturan pengurangan gerak.
-- Kartu identitas, medali, map, dua laptop, chip, konektor, dan tombol **Send** bergerak mengikuti guliran. Arahkan kursor pada objek untuk mengubah sudut pandangnya.
+- Di bagian **Arsip prestasi**, pilih kategori dan gunakan panah untuk menelusuri tiga dokumen per halaman. Pilih **Buka folder (25)** untuk mencari nama, acara, atau tahun.
 - Ketuk medali untuk memutarnya, map untuk melihat galeri, atau **Send** untuk membuka aplikasi email. Kedua laptop membuka proyek masing-masing.
 - Kartrid menampilkan monogram dari [Hunters](https://hunters-bice.vercel.app/). Pilih kartrid untuk membuka situs.
 - Pada **Playlist**, pilih kaset untuk memutar urutan enam lagu dari awal atau pilih satu judul. Pemutar YouTube baru dimuat sesudah interaksi. Tombol panah berpindah lagu dan tombol tutup menghentikan pemutaran. Untuk HTML yang dibuka langsung lewat `file://`, pilihan lagu membuka YouTube di tab baru. Musik membutuhkan internet.
+- Saat YouTube diputar, panel menampilkan visual berdasarkan waktu putar. **Spektrogram audio** tersedia di peramban yang mendukung berbagi audio tab. Pilih tab situs ini dengan audio aktif. Trek video langsung dihentikan. Audio tab hanya dianalisis secara lokal melalui Web Audio. Hentikan analisis atau tutup pemutar untuk mengakhiri akses.
+- Judul dan artis dikirim ke [LRCLIB](https://lrclib.net/docs) saat lagu diputar. Lirik sinkron dipilih bila durasi cocok, dengan lirik teks sebagai cadangan. Negoro Angin memakai referensi teks versi Denny Caknan. Gunakan **Impor LRC** jika versi remix berbeda. LRC disimpan di memori tab sampai halaman dimuat ulang.
 - Seret komputer untuk memutar. Gunakan tombol di bawahnya untuk kembali ke sudut semula.
 - Klik atau ketuk komputer untuk beralih antara tengkorak piksel, globe, dan sapaan.
 - Dengan keyboard, fokuskan komputer lalu gunakan panah kiri dan kanan, Enter, atau Home.
@@ -52,10 +54,11 @@ Gunakan Node.js 22.12+ atau 24. Jalankan `npm ci` saat pertama kali menyiapkan p
 | `node tests/reel.mjs` | Uji animasi gulir di desktop dan ponsel dengan server pengembangan aktif pada port 5173 |
 | `node tests/objects.mjs` | Uji sepuluh objek, interaksi, serta tata letak di port 5173 |
 | `node tests/motion.mjs` | Bandingkan bingkai animasi saat halaman diam dan uji mode pengurangan gerak |
+| `node tests/monitor.mjs` | Uji pemutar simulasi, sinkronisasi LRC, dan spektrogram dengan nada uji |
 | `node tests/music.mjs` | Uji playlist, tombol pemutar, dan tautan YouTube di port 5173 |
 | `node tests/offline.mjs` | Uji HTML tunggal tanpa koneksi |
 
-Edit teks dan kontak di `index.html`. Tampilan diatur oleh `src/style.css`, `src/effects.css`, dan `src/scroll.css`. Model 3D beserta gerak kameranya berada di `src/studio/`. Data galeri ada di `src/archive.js` dan gambar di `public/arsip/`. Setelah mengubah geometri komputer, jalankan `node tests/poster.mjs` saat server pengembangan aktif pada port 5173 untuk memperbarui gambar cadangan sebelum membuat build baru.
+Edit teks dan kontak di `index.html`. Tampilan terbaru diatur di `src/edition.css`, dengan dasar dari `src/style.css`, `src/effects.css`, dan `src/scroll.css`. Model 3D beserta gerak kameranya berada di `src/studio/`. Data galeri ada di `src/archive.js` dan gambar di `public/arsip/`. Setelah mengubah geometri komputer, jalankan `node tests/poster.mjs` saat server pengembangan aktif pada port 5173 untuk memperbarui gambar cadangan sebelum membuat build baru.
 
 Kedua demo ada di `src/demos.js`. Sidik Berkas menghitung SHA-256 di perangkat pengunjung untuk berkas hingga 50 MB. Anatomi URL menggunakan parser bawaan browser tanpa membuka tautan. Keduanya bekerja tanpa server aplikasi.
 

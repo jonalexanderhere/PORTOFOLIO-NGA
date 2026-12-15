@@ -10,10 +10,9 @@
     500 clamp(12px, 1.2vw, 16px) / 1.7 'Courier New',
     monospace;
   text-shadow: 0 0 9px #ff5c2299;
-  animation: bootExit 2.35s both;
 }
 #boot:after,
-#boot:before {
+.boot-sweep {
   content: '';
   position: absolute;
   inset: 0;
@@ -22,13 +21,12 @@
 #boot:after {
   background: repeating-linear-gradient(transparent 0 2px, #0003 2px 4px);
 }
-#boot:before {
+.boot-sweep {
   background: linear-gradient(transparent 30%, #ff864515 50%, transparent 70%);
-  animation: sweep 1.9s linear both;
+
 }
 .boot-monitor {
   width: min(78vw, 440px);
-  animation: ignite 0.38s both;
 }
 .boot-title {
   display: flex;
@@ -54,25 +52,13 @@
   letter-spacing: 0.12em;
   font-size: 0.91em;
 }
-.boot-monitor p {
-  animation: post 0.09s steps(1) both;
-  animation-delay: 0.32s;
-}
-.boot-monitor p:nth-of-type(2) {
-  animation-delay: 0.56s;
-}
-.boot-monitor p:nth-of-type(3) {
-  animation-delay: 0.78s;
-}
-.boot-monitor p:nth-of-type(4) {
-  animation-delay: 1s;
-}
 .boot-monitor b {
   float: right;
   color: #ffbc7e;
 }
+.boot-status {display:flex;justify-content:space-between;margin-top:1.3rem;font-size:.85em}
 .boot-meter {
-  margin: 1.2em 0 0.75em;
+  margin: .35em 0 .75em;
   border: 1px solid;
   padding: 4px;
 }
@@ -80,10 +66,8 @@
   display: block;
   height: 1.12em;
   background: repeating-linear-gradient(90deg, currentColor 0 2.8%, transparent 2.8% 3.33%);
-  animation: loadTape 1.22s steps(30) 0.5s both;
 }
 .boot-command {
-  animation: post 0.01s 1.68s both;
   font-weight: bold;
   color: #ffbd82;
 }
@@ -98,62 +82,9 @@
   letter-spacing: 0.08em;
   padding: 0.75em;
 }
-@keyframes post {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
 @keyframes cursorBlink {
   50% {
     opacity: 0;
-  }
-}
-@keyframes loadTape {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-@keyframes ignite {
-  0% {
-    opacity: 0;
-    transform: scale(0.02, 0.005);
-  }
-  35% {
-    opacity: 1;
-    transform: scale(1, 0.009);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes sweep {
-  from {
-    transform: translateY(-80%);
-  }
-  to {
-    transform: translateY(80%);
-  }
-}
-@keyframes bootExit {
-  0%,
-  81% {
-    opacity: 1;
-    transform: none;
-  }
-  92% {
-    transform: scaleY(0.009);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(0.04, 0.004);
-    opacity: 0;
-    visibility: hidden;
   }
 }
 @media (max-height: 480px) {
@@ -188,47 +119,11 @@
   color: #c64210;
   margin: 0 0.32em;
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .section:not(.records),
-    .records .honors,
-    footer .wrap {
-      animation: sceneEntry linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 48%;
-    }
-    @keyframes sceneEntry {
-      from {
-        opacity: 0.25;
-        translate: 0 4.5svh;
-      }
-      to {
-        opacity: 1;
-        translate: 0 0;
-      }
-    }
-    .records:before,
-    footer {
-      animation: darkCurtain linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
-    }
-    @keyframes darkCurtain {
-      from {
-        opacity: 0.78;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-  }
-  .education.anim-in {
-    transition-delay: 0.12s;
-  }
-}
 @media (max-width: 760px) {
   .work-cover.live,
   .art.live {
     contain: paint;
   }
 }
+
+.boot-status output { padding: 0; background: transparent; font: inherit; color: #ffbc7e; }

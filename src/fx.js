@@ -1,3 +1,4 @@
+import { sequence } from './sequence'
 import './fx.css'
 import { motion } from './tour'
 
@@ -25,18 +26,24 @@ function spark(event) {
     root.append(bit)
     const x = distance * Math.cos(angle),
       y = distance * Math.sin(angle)
-    const anim = bit.animate(
+    const [anim] = sequence([
       [
-        { transform: 'scale(.6)', opacity: 1 },
-        {
-          transform: 'translate(' + x * 0.68 + 'px,' + y * 0.68 + 'px) rotate(45deg)',
-          opacity: 0.96,
-          offset: 0.4,
-        },
-        { transform: 'translate(' + x + 'px,' + (y + 12) + 'px) rotate(120deg) scale(.2)', opacity: 0 },
+        bit,
+        [
+          { transform: 'scale(.6)', opacity: 1 },
+          {
+            transform: 'translate(' + x * 0.68 + 'px,' + y * 0.68 + 'px) rotate(45deg)',
+            opacity: 0.96,
+            offset: 0.4,
+          },
+          { transform: 'translate(' + x + 'px,' + (y + 12) + 'px) rotate(120deg) scale(.2)', opacity: 0 },
+        ],
+        0,
+        350 + Math.random() * 230,
+        'ease-out',
       ],
-      { duration: 350 + Math.random() * 230, easing: 'ease-out' },
-    )
+    ])
+    anim.oncancel = () => bit.remove()
     anim.onfinish = () => bit.remove()
   }
 }

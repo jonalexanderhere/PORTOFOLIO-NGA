@@ -150,8 +150,17 @@ export function createModels() {
     cylinder(group, steel, 1.415, 0.229, 0, 0, 0)
     for (let i = 0; i < 116; i++) {
       const a = (i * tau) / 116
-      plate(group, steel, 0.043, 0.031, 0.21, 1.414 * Math.sin(a), 1.414 * Math.cos(a), 0, 0.007).rotation.z =
-        -a
+      plate(
+        group,
+        steel,
+        0.043,
+        0.031,
+        0.21,
+        1.414 * Math.sin(a),
+        1.414 * Math.cos(a),
+        0,
+        0.007,
+      ).rotation.z = -a
     }
     for (const s of [-1, 1]) {
       cylinder(group, coal, 1.342, 0.026, 0, 0, s * 0.118)
@@ -223,10 +232,14 @@ export function createModels() {
     plate(group, orange, 3.1, 0.135, 0.65, 0, -0.948, 0.0, 0.05)
     const sheets = images.map((img, i) => {
       const leaf = mount(group)
-      plate(leaf, paper, 2.82, 1.85, 0.032, 0, 0.901, 0, 0.015)
+      plate(leaf, paper, 2.82, 1.85, 0.009, 0, 0.901, 0, 0.002)
       const ratio = img.naturalWidth / img.naturalHeight
       const h = Math.min(1.72, 2.68 / ratio)
-      screen(leaf, img, h * ratio, h, 0.902, 0.018)
+      const thumbnail = document.createElement('canvas')
+      thumbnail.width = Math.round(256 * Math.min(1, ratio))
+      thumbnail.height = Math.round(thumbnail.width / ratio)
+      thumbnail.getContext('2d').drawImage(img, 0, 0, thumbnail.width, thumbnail.height)
+      screen(leaf, thumbnail, h * ratio, h, 0.902, 0.006)
       return leaf
     })
     const lid = mount(group, 0, -0.93, 0.28)
@@ -257,8 +270,13 @@ export function createModels() {
         group.position.y = 0.04 - open * 0.43
         lid.rotation.x = 0.12 + 0.68 * open
         sheets.forEach((sheet, i) => {
-          sheet.position.set((i - 1) * 0.12 * open, -0.9 + (0.94 - 0.246 * i) * open, -0.16 + 0.16 * i)
-          sheet.rotation.set(-0.16 + i * 0.14 * open, 0, (1 - i) * 0.27 * open)
+          const fraction = i / (sheets.length - 1)
+          sheet.position.set(
+            (fraction - 0.5) * 0.56 * open,
+            -0.9 + (1.12 - 0.76 * fraction) * open,
+            -0.18 + 0.36 * fraction,
+          )
+          sheet.rotation.set(-0.16 + fraction * 0.36 * open, 0, (0.5 - fraction) * 0.87 * open)
         })
       },
     }
@@ -289,11 +307,13 @@ export function createModels() {
           0.31 + row * 0.174,
           0.018,
         )
-        if (row < 5) plate(deck, stone, 0.033, 0.003, 0.012, piece.position.x, 0.114, piece.position.z, 0.001)
+        if (row < 5)
+          plate(deck, stone, 0.033, 0.003, 0.012, piece.position.x, 0.114, piece.position.z, 0.001)
       }
     }
     for (const s of [-1, 1]) {
-      for (let i = 0; i < 22; i++) plate(deck, gray, 0.104, 0.006, 0.015, s * 1.79, 0.06, 0.27 + i * 0.045, 0)
+      for (let i = 0; i < 22; i++)
+        plate(deck, gray, 0.104, 0.006, 0.015, s * 1.79, 0.06, 0.27 + i * 0.045, 0)
       for (let i = 0; i < 3; i++)
         plate(deck, dark, 0.018, 0.045, 0.189, s * 1.898, -0.046, 0.22 + i * 0.33, 0.008)
     }
@@ -428,7 +448,12 @@ export function createModels() {
       extent: 3.84,
       width: 5.23,
       pose(p, x, y, hover) {
-        group.rotation.set(-0.2 + 0.39 * y, 0.52 - 0.68 * p + 0.5 * x, -1.4 + 1.07 * p + 0.14 * hover, 'YXZ')
+        group.rotation.set(
+          -0.2 + 0.39 * y,
+          0.52 - 0.68 * p + 0.5 * x,
+          -1.4 + 1.07 * p + 0.14 * hover,
+          'YXZ',
+        )
         group.position.set(0.64 - 0.52 * p, 0.38 - 0.46 * p + hover * 0.15, 0.18 * hover)
       },
     }
@@ -485,7 +510,12 @@ export function createModels() {
           0.24 * Math.sin(group.userData.clock * 1.15) ** 8 * (1 - hover)
         lid.position.y = 0.716 + lift
         spring.scale.y = 0.72 + lift
-        group.rotation.set(0.86 + 0.28 * p + y * 0.176, -0.82 + 0.91 * p + 0.46 * x, -0.156 + 0.2 * p, 'YXZ')
+        group.rotation.set(
+          0.86 + 0.28 * p + y * 0.176,
+          -0.82 + 0.91 * p + 0.46 * x,
+          -0.156 + 0.2 * p,
+          'YXZ',
+        )
         group.position.y = -0.114 - lift * 0.32
       },
     }

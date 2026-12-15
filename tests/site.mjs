@@ -126,6 +126,7 @@ try {
     'https://hunters-bice.vercel.app/',
     'https://netvoraacademy.vercel.app/',
     'https://coffe-skill.vercel.app/',
+    'https://lrclib.net/',
     'https://www.linkedin.com/in/ghifari-azhar/',
     'https://github.com/jonalexanderhere',
     'https://www.instagram.com/jonobaek',

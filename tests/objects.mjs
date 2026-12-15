@@ -71,7 +71,7 @@ try {
   const before = await cap.evaluate((c) => c.toDataURL())
   await page.locator('.email a').hover()
   await page.waitForTimeout(750)
-  assert.ok(await cap.evaluate((c, old) => c.toDataURL() !== old, before))
+  assert.ok(await cap.evaluate((c, old) => c.toDataURL() === old, before))
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

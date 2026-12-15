@@ -18,8 +18,8 @@ try {
      await new Promise(ok=>setTimeout(ok,750))
      return canvas.toDataURL()!==before
    })
-   assert.ok(different,name+' is static')
-   console.log('Moving:',name)
+   assert.ok(!different,name+' moved without input')
+   console.log('Stable:',name)
  }
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.waitForTimeout(700)

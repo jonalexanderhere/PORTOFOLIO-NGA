@@ -3,14 +3,16 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#f4f3ef">
+    <meta name="theme-color" content="#10151c">
     <meta name="description" content="Naura Ghifari Azhar, Cyber Enthusiast. Profil, pencapaian, dan proyek pendidikan teknologi.">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/src/style.css">
     <title>Naura Ghifari Azhar — Cyber Enthusiast</title>
   </head>
   <body>
+    <span class="sr-only" id="turn-help">Seret untuk memutar 360°. Gunakan tombol panah untuk mengubah sudut dan Home untuk mengatur ulang.</span>
     <div id="boot" hidden>
+      <div class="boot-sweep" aria-hidden="true"></div>
       <div class="boot-monitor" aria-hidden="true">
         <div class="boot-title">
           <svg viewBox="0 0 18 16" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 0h10v2h2v2h2v7h-3v2h-2v3h-2v-3h-1v3H8v-3H7v3H5v-3H3v-2H0V4h2V2h2zM3 5v4h4V5zm8 0v4h4V5zM8 9v2h2V9z"/></svg>
@@ -20,6 +22,7 @@
         <p>MEMORY TEST &nbsp; 640 KB <b>OK</b></p>
         <p>VIDEO ADAPTER &nbsp; VGA <b>OK</b></p>
         <p>BOOT FROM A:\ <b>READY</b></p>
+        <div class="boot-status"><span>LOADING PORTFOLIO</span><output>000%</output></div>
         <div class="boot-meter"><i></i></div>
         <div class="boot-command">&gt; PORTFOLIO.EXE<span>_</span></div>
       </div>
@@ -31,16 +34,14 @@
         intro.hidden = false
         const controller = new AbortController()
         function finishBoot() {
+          if (!intro.hidden) intro.dispatchEvent(new Event('skip'))
           intro.hidden = true
           controller.abort()
         }
-        for (const type of ['scroll','wheel','touchmove','keydown','click']) {
+        for (const type of ['wheel','touchmove','keydown','click']) {
           window.addEventListener(type, finishBoot, {signal:controller.signal,passive:true})
         }
-        intro.addEventListener('animationend', event => {
-          if (event.animationName === 'bootExit') finishBoot()
-        })
-        setTimeout(finishBoot, 2800)
+        setTimeout(finishBoot, 4500)
       }
     </script>
     <canvas id="waves" aria-hidden="true"></canvas>
@@ -81,7 +82,7 @@
             <p class="location mono"><svg><use href="#globe"/></svg>Indonesia <i></i> <time id="wib"></time> WIB</p>
           </div>
           <div class="machine">
-            <div class="orbit-art" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="orbit-art" aria-hidden="true"><i></i><b></b></div>
             <div class="stage" tabindex="0" role="button" aria-label="Komputer retro 3D. Klik atau tekan Enter untuk mengganti tampilan layar. Seret atau gunakan panah kiri dan kanan untuk memutar. Tekan Home untuk mengembalikan sudut.">
               <canvas aria-hidden="true"></canvas>
             </div>
@@ -90,7 +91,7 @@
         </div>
         <div class="bottom">
           <a class="scroll mono" href="#tentang"><span class="circle"><svg><use href="#down"/></svg></span> Gulir ke bawah</a>
-          <button type="button" class="mono" id="tour"><i></i>360°</button>
+          <button type="button" class="mono" id="tour" title="Atur ulang semua sudut 3D">↺ Reset 3D</button>
           <button class="hint mono" id="view" type="button" aria-label="Kembalikan sudut pandang komputer">
             <svg><use href="#turn"/></svg><span>Seret untuk memutar</span>
           </button>
@@ -113,15 +114,21 @@
 
       <section class="wrap section about" id="tentang" aria-labelledby="about">
         <div class="profile">
-          <h2 class="eyebrow mono" id="about">Tentang saya</h2>
+          <div class="spec mono">NGA &nbsp;/&nbsp; 01 <span>↔ 360°</span></div>
           <div class="pass exhibit" data-model="pass">
             <img class="portrait" src="/ghifari.webp" width="828" height="1104" alt="Naura Ghifari Azhar" loading="lazy">
           </div>
         </div>
         <div class="bio">
+          <h2 class="eyebrow mono" id="about">Tentang saya</h2>
           <p class="statement">Cyber Enthusiast<span>.</span></p>
           <p class="paragraph">Saya menekuni keamanan siber sejak kelas IX SMP dan kini berfokus pada riset keamanan aplikasi web. Saya mendokumentasikan temuan dan melaporkannya secara bertanggung jawab agar pengelola sistem dapat memahami risiko dan memperbaiki celah keamanan.</p>
-          <p class="paragraph">Saya mendirikan PhoenixCySec untuk memperluas akses belajar teknologi. Di komunitas ini, anggota mengasah keterampilan digital melalui praktik langsung dan saling berbagi pengalaman.</p>
+          <p class="paragraph">Saya mendirikan PhoenixCySec dan Inspira Tech. Di PhoenixCySec, saya membangun ruang belajar bersama melalui praktik langsung dan diskusi. Saya juga aktif sebagai anggota Lampung CySec.</p>
+          <dl class="affiliations">
+            <div><dt>Founder of</dt><dd>PhoenixCySec</dd></div>
+            <div><dt>Founder of</dt><dd>Inspira Tech</dd></div>
+            <div><dt>Part of</dt><dd>Lampung CySec</dd></div>
+          </dl>
           <div class="education">
             <div class="mono">Pendidikan</div>
             <strong>Universitas Teknokrat Indonesia</strong>
@@ -139,7 +146,7 @@
 
       <section class="wrap section records" id="rekam-jejak" aria-labelledby="records">
         <div class="side"><h2 id="records" class="eyebrow mono">Rekam jejak</h2>
-          <button type="button" class="exhibit" data-model="token" aria-label="Putar medali Naura"></button>
+          <button type="button" class="exhibit" data-model="token" aria-label="Balik medali Naura"></button>
         </div>
         <div class="honors">
           <div class="hall-head"><h3 class="display">Hall of Fame<span>.</span></h3>
@@ -215,7 +222,7 @@
         <div class="shelf">
           <div class="shelf-intro">
             <h3 class="display">Arsip prestasi<span>.</span></h3>
-            <button class="pill" type="button" data-archive>Lihat semua (25) <svg><use href="#ne"/></svg></button>
+            <button class="pill" type="button" data-archive>Buka folder (25) <svg><use href="#ne"/></svg></button>
           </div>
           <div class="shelf-tabs" role="group" aria-label="Kategori arsip"></div>
           <div class="picks"></div>
@@ -273,10 +280,21 @@
       </section>
       <section class="wrap section music" id="playlist" aria-labelledby="playlist-title">
         <div class="deck">
-          <h2 class="display" id="playlist-title">Playlist saya<span>.</span></h2>
+          <h2 class="display" id="playlist-title">Mixtape<span>.</span></h2>
           <button type="button" aria-label="Putar playlist Naura" class="exhibit" data-model="tape"></button>
           <div class="video-box" hidden>
             <div id="screen"></div>
+            <div class="monitor">
+              <div class="readout mono"><span id="mode">Visual pemutaran</span><time id="stamp">00:00</time></div>
+              <canvas id="spectrum" width="512" height="80" aria-hidden="true"></canvas>
+              <div id="lyrics"></div>
+              <div class="audio-tools">
+                <button id="listen" type="button" hidden>Spektrogram audio</button>
+                <label>Impor LRC<input type="file" accept=".lrc,.txt" id="lrc"></label>
+                <a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">LRCLIB ↗</a>
+              </div>
+              <small id="audio-note" role="status"></small>
+            </div>
             <div class="transport">
               <button type="button" id="previous" aria-label="Lagu sebelumnya"><svg><use href="#down"/></svg></button>
               <a id="youtube" target="_blank" rel="noopener noreferrer">Buka di YouTube <svg><use href="#ne"/></svg></a>
@@ -296,7 +314,7 @@
       <div class="wrap">
         <h2 class="eyebrow mono">Kontak</h2>
         <a class="exhibit" data-model="send" href="mailto:fahriazhar148@gmail.com" aria-label="Kirim email ke Naura"></a>
-        <p>Mari terhubung<span>.</span></p>
+        <p>Mari berkolaborasi<span>.</span></p>
         <div class="email">
           <a href="mailto:fahriazhar148@gmail.com" id="email">fahriazhar148@gmail.com <svg><use href="#ne"/></svg></a>
           <button id="copy" type="button" title="Salin email" aria-label="Salin alamat email"><svg><use href="#copy-icon"/></svg></button>

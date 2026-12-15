@@ -1,3 +1,4 @@
+import { sequence } from './sequence'
 import './kinetic.css'
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
@@ -30,15 +31,18 @@ function enter(title) {
     return line
   })
   title.replaceChildren(...parts)
-  const effects = letters.map((glyph, n) =>
-    glyph.animate(
+  const effects = sequence(
+    letters.map((glyph, n) => [
+      glyph,
       [
         { opacity: 0, transform: 'perspective(400px) translateY(102%) rotateX(-65deg) skewX(-8deg)' },
         { opacity: 1, offset: 0.58 },
         { opacity: 1, transform: 'perspective(400px) translateY(0) rotateX(0) skewX(0)' },
       ],
-      { duration: 725, delay: n * 24, easing: 'cubic-bezier(.16,.84,.23,1)', fill: 'both' },
-    ),
+      n * 24,
+      725,
+      'cubic-bezier(.16,.84,.23,1)',
+    ]),
   )
   running.set(title, effects)
   Promise.allSettled(effects.map((effect) => effect.finished)).then(() => {

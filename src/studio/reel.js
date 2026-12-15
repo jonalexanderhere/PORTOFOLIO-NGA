@@ -1,11 +1,25 @@
+import { scrub } from '../sequence'
+const cameraTracks = {
+  move: [0, 0.33],
+  release: [0.17, 0.365],
+  fly: [0.345, 0.615],
+  stage: [0.69, 0.942],
+  explode: [0.51, 0.69, 0.746, 0.94],
+  dark: [0.357, 0.53],
+  annotate: [0.57, 0.647, 0.751, 0.81],
+  exit: [0.004, 0.165],
+  arrive: [0.757, 0.924],
+  rise: [0.367, 0.604],
+  spin: [0.535, 0.935],
+  drop: [0.395, 0.577],
+}
 import * as T from 'three'
 import { disk } from './disk'
 import { play } from '../audio'
-import { orbit } from '../tour'
 
 const blend = T.MathUtils.lerp
 const ramp = (x, lo, hi) => T.MathUtils.smootherstep(x, lo, hi)
-export function scrollReel(container, scene, reduce) {
+export function scrollReel(container, scene, reduce, wake) {
   const root = container.closest('.sequence')
   if (!root) return null
   const pin = root.querySelector('.pin')
@@ -97,34 +111,70 @@ export function scrollReel(container, scene, reduce) {
   }
   const point = new T.Vector3()
   const look = new T.Vector3()
-  let diskTime = 0
-  function frame(camera, model, origin, dt, t, manual, hoverX, hoverY) {
+  let yaw = 0,
+    tilt = 0,
+    drag
+  const handle = document.createElement('button')
+  handle.className = 'disk-handle mono'
+  handle.textContent = '↔ Seret disket 360°'
+  handle.hidden = true
+  pin.append(handle)
+  handle.onpointerdown = (e) => {
+    if (!e.isPrimary) return
+    drag = { x: e.clientX, y: e.clientY, yaw, tilt }
+    handle.setPointerCapture(e.pointerId)
+  }
+  handle.onpointermove = (e) => {
+    if (!drag || !e.isPrimary) return
+    yaw = drag.yaw + ((e.clientX - drag.x) * 8) / handle.clientWidth
+    tilt = drag.tilt + ((e.clientY - drag.y) * 7) / handle.clientHeight
+    wake()
+  }
+  handle.onlostpointercapture = () => {
+    drag = null
+  }
+  function reset() {
+    yaw = tilt = 0
+    wake()
+  }
+  handle.onclick = (e) => {
+    if (!e.detail) reset()
+  }
+  handle.onkeydown = (e) => {
+    if (e.key === 'Home') reset()
+    else if (e.key === 'ArrowRight') yaw += 0.3
+    else if (e.key === 'ArrowLeft') yaw -= 0.3
+    else if (e.key === 'ArrowUp') tilt -= 0.3
+    else if (e.key === 'ArrowDown') tilt += 0.3
+    else return
+    e.preventDefault()
+    wake()
+  }
+  function frame(camera, model, origin, dt, manual) {
     if (!position) return 0
     p = enabled ? blend(p, target, 1 - Math.exp(-dt * 17)) : 0
     if (Math.abs(target - p) < 0.0006) p = target
     const { w, h, x, y, ratio } = position
-    const move = ramp(p, 0, 0.33)
-    const release = ramp(p, 0.17, 0.365)
-    const fly = ramp(p, 0.345, 0.615)
-    const stage = ramp(p, 0.69, 0.942)
-    const explode = ramp(p, 0.51, 0.69) * (1 - ramp(p, 0.746, 0.94))
-    const dark = ramp(p, 0.357, 0.53)
+    const { move, release, fly, stage, explode, dark, annotate, exit, arrive, rise, spin, drop } = scrub(
+      p,
+      cameraTracks,
+    )
     const focus = move - stage
-    const annotate = ramp(p, 0.57, 0.647) * (1 - ramp(p, 0.751, 0.81))
     if (enabled) {
       camera.setViewOffset(w, h, x * (1 - focus), y * (1 - focus) + (desktop ? 0 : h * 0.057 * focus), w, h)
     } else if (camera.view?.enabled) camera.clearViewOffset()
     if (p !== drawn) {
       drawn = p
-      root.style.setProperty('--exit', ramp(p, 0.004, 0.165))
+      root.style.setProperty('--exit', exit)
       root.style.setProperty('--black', dark)
-      root.style.setProperty('--arrive', ramp(p, 0.757, 0.924))
+      root.style.setProperty('--arrive', arrive)
       root.style.setProperty('--pct', p)
       root.style.setProperty('--annotate', annotate)
       const archive = p > 0.82
       chapter.inert = !archive
       chapter.setAttribute('aria-hidden', String(!archive))
       home.inert = p > 0.15
+      handle.hidden = !archive
       hero.style.visibility = p > 0.2 ? 'hidden' : ''
       if (!switched && p > 0.245 && p < 0.4) play('eject')
       switched = p > 0.245
@@ -138,26 +188,27 @@ export function scrollReel(container, scene, reduce) {
     const final = desktop ? Math.max(7.1, (10.25 * h) / w) : Math.max(11.2, (6.18 * h) / w)
     const mid = Math.max(7.6, (8.35 * h) / w)
     const d = blend(blend(base, close, move), blend(mid, final, stage), fly)
-    const rise = ramp(p, 0.367, 0.604)
     part.position.set(0.618, 1.072 + rise * 2.5, 0.845 + release * 1.77 + fly * 1.37)
     part.visible = p > 0.158
     part.rotation.order = 'YXZ'
-    part.rotation.x =
-      -Math.PI * 0.5 + 0.5 * Math.PI * fly - 0.19 * fly + 0.32 * explode + 0.09 * stage + hoverY * stage
-    diskTime = p > 0.91 ? diskTime + dt : 0
-    part.rotation.y =
-      fly * (-0.42 - 0.75 * explode) + 0.12 * Math.sin(t * 0.91) * fly + hoverX * stage * 2 + orbit(diskTime)
-    part.rotation.z = fly * (-0.235 + 0.16 * explode + 0.033 * Math.cos(t * 0.84))
-    part.position.y += 0.036 * Math.sin(t * 1.3) * stage
-    diskette.separate(explode, Math.PI * 4 * ramp(p, 0.535, 0.935))
+    part.rotation.x = -Math.PI * 0.5 + 0.5 * Math.PI * fly - 0.19 * fly + 0.32 * explode + 0.09 * stage
+    part.rotation.x += tilt * stage
+    part.rotation.y = fly * (-0.42 - 0.75 * explode) + yaw * stage
+    part.rotation.z = fly * (-0.235 + 0.16 * explode)
+    diskette.separate(explode, Math.PI * 4 * spin)
     // Keep the disk in the slot until clear. The lens follows it up to the exploded view.
     point.set(0.618, 1.365, 1.69 + release * 0.86)
     point.lerp(part.position, fly)
     look.copy(origin).lerp(point, move)
     model.visible = p < 0.575
-    model.position.y = -5.6 * ramp(p, 0.395, 0.577)
+    model.position.y = -5.6 * drop
+    if (move) camera.up.set(0, 1, 0)
     camera.position
-      .set(d * Math.sin(angle) * Math.cos(pitch), d * Math.sin(pitch), d * Math.cos(angle) * Math.cos(pitch))
+      .set(
+        d * Math.sin(angle) * Math.cos(pitch),
+        d * Math.sin(pitch),
+        d * Math.cos(angle) * Math.cos(pitch),
+      )
       .add(look)
     camera.lookAt(look)
     if (annotate > 0.004) {
@@ -180,6 +231,10 @@ export function scrollReel(container, scene, reduce) {
     return p
   }
   return {
+    reset,
+    get dragging() {
+      return !!drag
+    },
     resize,
     frame,
     scroll,
@@ -187,7 +242,7 @@ export function scrollReel(container, scene, reduce) {
       return enabled
     },
     get seeking() {
-      return Math.abs(target - p) > 0.001
+      return Math.abs(target - p) > 0.0005
     },
     get t() {
       return p
