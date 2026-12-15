@@ -10,6 +10,8 @@ Buka `Portofolio-Naura.html` langsung di browser untuk melihat versi luring. Sem
 
 ## Interaksi
 
+- Klik **Layar penuh** di beranda atau Menu OS, atau tekan **F**. Mode ini memperbesar komputer dan menyediakan menu delapan bagian serta tombol sebelumnya dan berikutnya. Tombol **F** dan **Keluar layar penuh** mengembalikan tampilan biasa. Jika browser tidak mengizinkan layar penuh, tata letak ini tetap menggunakan ruang yang tersedia di tab.
+
 Urutan boot, judul, transisi gulir, panel profil, partikel dan arsip memakai `src/sequence.js`. Transisi perspektif di setiap bagian mengikuti arah gulir melalui `src/transitions.css`. Peramban tanpa dukungan linimasa gulir memakai animasi masuk berbasis waktu. Posisi kamera mengikuti progres gulir. Gerakan model mengikuti kontrol pengunjung.
 
 
@@ -50,6 +52,7 @@ Gunakan Node.js 22.12+ atau 24. Jalankan `npm ci` saat pertama kali menyiapkan p
 | `npm run preview` | Pratinjau lokal hasil build |
 | `npm run standalone` | Perbarui `Portofolio-Naura.html` setelah mengedit kode |
 | `npm test` | Uji hasil build dengan Chrome lewat Playwright |
+| `node tests/fullscreen.mjs` | Uji layar penuh, navigasi dan mode cadangan pada port 5173 |
 | `node tests/terminal.mjs` | Uji navigasi monitor, profil, dan pintasan keyboard di desktop dan ponsel |
 | `node tests/boot.mjs` | Uji intro, tautan langsung, pendidikan, dan pengurangan gerak di port 5173 |
 | `node tests/phone-speed.mjs` | Ukur interval bingkai di Chrome dengan simulasi ponsel dan perender perangkat lunak |
