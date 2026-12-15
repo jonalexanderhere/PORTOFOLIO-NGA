@@ -10,6 +10,9 @@ Buka `Portofolio-Naura.html` langsung di browser untuk melihat versi luring. Sem
 
 ## Interaksi
 
+- Tombol **360°** di beranda mengatur rotasi otomatis komputer, disket, dan model lain. Putaran memiliki jeda agar detail depan terbaca. Jika preferensi pengurangan gerak aktif, gunakan tombol ini untuk menyalakan gerakan 3D secara manual.
+- Pilih **Suara** untuk mendengar efek mekanis dan elektronik ketika objek diputar, disket keluar, arsip dibuka, atau bagian baru muncul. Efek suara dibuat di browser dan terpisah dari playlist YouTube.
+
 - Saat membuka beranda, simulasi boot CRT berlangsung sekitar 2,35 detik. Tekan **Lewati intro**, gunakan keyboard, atau gulir untuk langsung masuk. Tautan langsung ke bagian lain dan mode pengurangan gerak melewati intro.
 - Transisi antarbagian memakai posisi gulir bawaan browser. Pada layar kecil, resolusi WebGL dibatasi dan dapat diturunkan jika beberapa bingkai terlambat.
 - Gulir dari halaman awal untuk mengikuti disket yang keluar dari komputer, membuka lapisan komponennya, lalu menyatu kembali di samping tombol arsip. Pilih **Gulir ke bawah** untuk memutar adegan otomatis. Gulir manual untuk mengambil alih.

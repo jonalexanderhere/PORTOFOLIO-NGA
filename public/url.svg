@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <radialGradient id="bg">
+      <stop stop-color="#50200d"/><stop offset=".78" stop-color="#211812"/><stop offset="1" stop-color="#1a1716"/>
+    </radialGradient>
+    <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000" opacity=".4"/>
+    </pattern>
+    <g id="orb" fill="none" stroke="currentColor" stroke-width="3.5">
+      <circle r="131"/>
+      <ellipse rx="125" ry="131"/><ellipse rx="105" ry="131"/>
+      <ellipse rx="76" ry="131"/><ellipse rx="39" ry="131"/>
+      <path d="M0-131V131M-131 0H131M-128 32H128M-128-32H128M-115 63H115M-115-63H115M-95 91H95M-95-91H95M-66 113H66M-66-113H66"/>
+      <ellipse rx="215" ry="42" transform="rotate(-45)" stroke-width="2.5"/>
+    </g>
+    <filter id="blur" x="-.4" y="-.4" width="1.8" height="1.8"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v400H0z"/>
+  <path d="M45 65V45h20m470 0h20v20M45 335v20h20m470 0h20v-20" stroke="#f97a43" stroke-width="2" fill="none"/>
+  <g transform="translate(300 200) rotate(21)">
+    <use href="#orb" color="#ff4b0a" filter="url(#blur)"/>
+    <use href="#orb" color="#ff712f"/>
+  </g>
+  <rect width="600" height="400" fill="url(#lines)"/>
+</svg>

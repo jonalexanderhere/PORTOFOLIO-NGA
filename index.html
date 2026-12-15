@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f4f3ef">
+    <meta name="description" content="Naura Ghifari Azhar, Cyber Enthusiast. Profil, pencapaian, dan proyek pendidikan teknologi.">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/src/style.css">
+    <title>Naura Ghifari Azhar — Cyber Enthusiast</title>
+  </head>
+  <body>
+    <div id="boot" hidden>
+      <div class="boot-monitor" aria-hidden="true">
+        <div class="boot-title">
+          <svg viewBox="0 0 18 16" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 0h10v2h2v2h2v7h-3v2h-2v3h-2v-3h-1v3H8v-3H7v3H5v-3H3v-2H0V4h2V2h2zM3 5v4h4V5zm8 0v4h4V5zM8 9v2h2V9z"/></svg>
+          <div><strong>NGA<span>_</span>OS</strong><small>NAURA GHIFARI AZHAR</small></div>
+        </div>
+        <p>ROM BIOS &nbsp; v1.0 <b>SYS–01</b></p>
+        <p>MEMORY TEST &nbsp; 640 KB <b>OK</b></p>
+        <p>VIDEO ADAPTER &nbsp; VGA <b>OK</b></p>
+        <p>BOOT FROM A:\ <b>READY</b></p>
+        <div class="boot-meter"><i></i></div>
+        <div class="boot-command">&gt; PORTFOLIO.EXE<span>_</span></div>
+      </div>
+      <button type="button" id="skip-boot">Lewati intro ↵</button>
+    </div>
+    <script>
+      if ((!location.hash || location.hash === '#beranda') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const intro = document.getElementById('boot')
+        intro.hidden = false
+        const controller = new AbortController()
+        function finishBoot() {
+          intro.hidden = true
+          controller.abort()
+        }
+        for (const type of ['scroll','wheel','touchmove','keydown','click']) {
+          window.addEventListener(type, finishBoot, {signal:controller.signal,passive:true})
+        }
+        intro.addEventListener('animationend', event => {
+          if (event.animationName === 'bootExit') finishBoot()
+        })
+        setTimeout(finishBoot, 2800)
+      }
+    </script>
+    <canvas id="waves" aria-hidden="true"></canvas>
+    <div id="reading" aria-hidden="true"></div>
+    <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20M3.5 13.5 12 22l8.5-8.5"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/></symbol>
+      <symbol id="turn" viewBox="0 0 30 22"><path d="M11 17C5 16.5 1 14 1 11c0-3.5 6-6.25 14-6.25s14 2.75 14 6.25c0 3.1-4.4 5.4-10.6 6M7.5 12l4 5-5.5 3.5"/><path d="M15 1v12" stroke-dasharray="2 2"/></symbol>
+      <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    </svg>
+    <main>
+      <div class="sequence" id="beranda">
+      <div class="pin">
+      <section class="home wrap" aria-label="Beranda">
+        <header>
+          <a class="mark" href="#beranda" aria-label="Naura Ghifari Azhar"><img src="/nga.svg" width="90" height="35" alt="NGA"></a>
+          <nav id="nav" aria-label="Menu utama">
+            
+            <a href="#tentang">Tentang</a>
+            <a href="#rekam-jejak">Rekam Jejak</a>
+            <a href="#sertifikat" data-archive>Sertifikat</a>
+            <a href="#proyek">Proyek</a>
+            <a href="#playlist">Playlist</a>
+          </nav>
+          <a href="#kontak" class="pill">Hubungi Saya <svg><use href="#ne"/></svg></a>
+          <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+        </header>
+
+        <div class="hero">
+          <div class="intro">
+            <div class="role mono">
+              <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 2l9 9-9 9M15 19h14" stroke-width="4"/></svg>
+              Cyber Enthusiast
+            </div>
+            <h1><span>Naura</span> <span>Ghifari</span> <span>Azhar<i>.</i></span></h1>
+            <p class="location mono"><svg><use href="#globe"/></svg>Indonesia <i></i> <time id="wib"></time> WIB</p>
+          </div>
+          <div class="machine">
+            <div class="orbit-art" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="stage" tabindex="0" role="button" aria-label="Komputer retro 3D. Klik atau tekan Enter untuk mengganti tampilan layar. Seret atau gunakan panah kiri dan kanan untuk memutar. Tekan Home untuk mengembalikan sudut.">
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <span class="sr-only" id="now" role="status"></span>
+          </div>
+        </div>
+        <div class="bottom">
+          <a class="scroll mono" href="#tentang"><span class="circle"><svg><use href="#down"/></svg></span> Gulir ke bawah</a>
+          <button type="button" class="mono" id="tour"><i></i>360°</button>
+          <button class="hint mono" id="view" type="button" aria-label="Kembalikan sudut pandang komputer">
+            <svg><use href="#turn"/></svg><span>Seret untuk memutar</span>
+          </button>
+          <button id="sound" class="mono" type="button" aria-pressed="false" aria-label="Suara komputer">
+            <span class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span>Suara <b>Off</b></span>
+          </button>
+        </div>
+      </section>
+      <div class="chapter wrap" aria-hidden="true" inert>
+        <div>
+          <p class="mono"><span class="archive-mark"></span> 25 dokumen</p>
+          <h2>Arsip<br>Prestasi<span>.</span></h2>
+          <button type="button" class="pill" data-archive>Lihat Sertifikat <svg><use href="#ne"/></svg></button>
+        </div>
+      </div>
+      <div class="reel" aria-hidden="true"><i></i></div>
+      </div>
+      </div>
+
+      <section class="wrap section about" id="tentang" aria-labelledby="about">
+        <div class="profile">
+          <h2 class="eyebrow mono" id="about">Tentang saya</h2>
+          <div class="pass exhibit" data-model="pass">
+            <img class="portrait" src="/ghifari.webp" width="828" height="1104" alt="Naura Ghifari Azhar" loading="lazy">
+          </div>
+        </div>
+        <div class="bio">
+          <p class="statement">Cyber Enthusiast<span>.</span></p>
+          <p class="paragraph">Saya menekuni keamanan siber sejak kelas IX SMP dan kini berfokus pada riset keamanan aplikasi web. Saya mendokumentasikan temuan dan melaporkannya secara bertanggung jawab agar pengelola sistem dapat memahami risiko dan memperbaiki celah keamanan.</p>
+          <p class="paragraph">Saya mendirikan PhoenixCySec untuk memperluas akses belajar teknologi. Di komunitas ini, anggota mengasah keterampilan digital melalui praktik langsung dan saling berbagi pengalaman.</p>
+          <div class="education">
+            <div class="mono">Pendidikan</div>
+            <strong>Universitas Teknokrat Indonesia</strong>
+            <p>Informatika <span>Angkatan 2026</span></p>
+          </div>
+          <ul class="focus" aria-label="Keahlian dan bidang fokus">
+            <li>Keamanan web &amp; bug hunting</li>
+            <li>Intelijen ancaman</li>
+            <li>Red teaming &amp; OSINT</li>
+            <li>UI/UX Design</li>
+            <li>Pengembangan komunitas</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap section records" id="rekam-jejak" aria-labelledby="records">
+        <div class="side"><h2 id="records" class="eyebrow mono">Rekam jejak</h2>
+          <button type="button" class="exhibit" data-model="token" aria-label="Putar medali Naura"></button>
+        </div>
+        <div class="honors">
+          <div class="hall-head"><h3 class="display">Hall of Fame<span>.</span></h3>
+            <span class="mono">Responsible disclosure</span>
+          </div>
+          <ul class="recognition" aria-label="Hall of Fame">
+            <li><strong class="nasa">NASA</strong></li>
+            <li><strong class="bbc" aria-label="BBC"><i>B</i><i>B</i><i>C</i></strong></li>
+            <li><strong class="europe">Europa</strong></li>
+            <li><strong class="nokia">Nokia</strong></li>
+            <li><strong class="motorola">Motorola</strong></li>
+            <li><strong class="delft"><b>TU</b> Delft</strong></li>
+            <li><strong class="wag">Wageningen<br>University</strong></li>
+            <li><strong class="dhs"><abbr title="Department of Homeland Security">DHS</abbr></strong></li>
+            <li><strong class="unesco">UNESCO</strong></li>
+            <li><strong class="mary">Maryland</strong></li>
+            <li><strong class="ntsb"><abbr title="National Transportation Safety Board">NTSB</abbr></strong></li>
+          </ul>
+          <h3 class="display achievements">Prestasi<span>.</span></h3>
+          <div class="highlights">
+            <div><span>Live Bug Bounty</span><strong>LappungCTF Vol. 3</strong></div>
+            <div><span>Penyusun soal</span><strong>SCTF 2026</strong></div>
+            <div><span>Penyusun soal</span><strong>ITC-TI Darmajaya</strong></div>
+          </div>
+          <details>
+            <summary><span>Kompetisi &amp; penghargaan</span><span class="mono count">04</span></summary>
+            <dl class="entries">
+              <div><dt>Juara 3</dt><dd>LKS Provinsi Lampung, bidang Cyber Security</dd></div>
+              <div><dt>Juara 5</dt><dd>LappungCTF Vol. 2</dd></div>
+              <div><dt>Peserta</dt><dd>Wreck IT 6.0</dd></div>
+              <div><dt>Akademik</dt><dd>Siswa Terbaik Academy</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary><span>Sertifikasi profesional</span><span class="mono count">04</span></summary>
+            <dl class="entries">
+              <div><dt>CCPP</dt><dd>Certified C++ Practitioner Professional</dd></div>
+              <div><dt>CCEP</dt><dd>Certified Cybersecurity Educator Professional</dd></div>
+              <div><dt>CRTOM</dt><dd>Certified Red Team Operations Management</dd></div>
+              <div><dt>CTIGA</dt><dd>Certified Threat Intelligence &amp; Governance Analyst</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary><span>Sertifikat apresiasi</span><span class="mono count">11</span></summary>
+            <ul class="appreciation">
+              <li>Universitas Airlangga (UNAIR)</li>
+              <li>Gubernur Lampung</li>
+              <li>Nama Hosting</li>
+              <li>Pemerintah Provinsi DKI Jakarta</li>
+              <li>University of Oslo</li>
+              <li>University of San Diego</li>
+              <li>BMKG</li>
+              <li>Pemerintah Kota Bogor</li>
+              <li>Kementerian Komunikasi dan Digital RI</li>
+              <li>Detik.com</li>
+              <li>Kementerian Pekerjaan Umum RI</li>
+            </ul>
+          </details>
+          <details>
+            <summary><span>Pengakuan &amp; partisipasi</span><span class="mono count">02</span></summary>
+            <dl class="entries">
+              <div><dt>NASA</dt><dd>Surat apresiasi atas pelaporan celah keamanan</dd></div>
+              <div><dt>UI/UX</dt><dd>Sertifikat partisipasi dalam lokakarya dan kompetisi desain POINT PROJECT 2.0</dd></div>
+            </dl>
+          </details>
+        </div>
+      </section>
+
+      <section class="wrap section certificates" id="sertifikat" aria-labelledby="arsip">
+        <div class="side"><h2 id="arsip" class="eyebrow mono">Sertifikat &amp; apresiasi</h2>
+          <button type="button" class="exhibit" data-model="folder" data-archive aria-label="Buka map sertifikat"></button>
+        </div>
+        <div class="shelf">
+          <div class="shelf-intro">
+            <h3 class="display">Arsip prestasi<span>.</span></h3>
+            <button class="pill" type="button" data-archive>Lihat semua (25) <svg><use href="#ne"/></svg></button>
+          </div>
+          <div class="shelf-tabs" role="group" aria-label="Kategori arsip"></div>
+          <div class="picks"></div>
+          <div class="shelf-foot"><span class="mono" role="status"></span>
+            <button class="circle prev" aria-label="Halaman sebelumnya"><svg><use href="#down"/></svg></button>
+            <button class="circle next" aria-label="Halaman berikutnya"><svg><use href="#down"/></svg></button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section works" id="proyek" aria-labelledby="works">
+        <h2 id="works" class="eyebrow mono">Proyek pilihan</h2>
+        <a class="work featured" href="https://hunters-bice.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <div class="work-cover exhibit" data-model="cartridge"><img src="/hunters.png" alt="Monogram Hunters" loading="lazy"></div>
+          <div class="feature-copy">
+            <span class="mono">Arsip keamanan siber</span>
+            <h3 class="display">Hunters<span>.</span></h3>
+            <p>Perpustakaan catatan riset keamanan, pembahasan CTF, direktori CSIRT Indonesia, dan berita insiden siber.</p>
+            <span class="launch">Buka proyek <svg><use href="#ne"/></svg></span>
+          </div>
+        </a>
+        <div class="work-list">
+          <a class="work" href="https://netvoraacademy.vercel.app" target="_blank" rel="noopener noreferrer">
+            <div class="work-cover exhibit" data-model="laptop"><img src="/netvora.webp" alt="Beranda Netvora Academy" width="1080" height="471" loading="lazy"></div>
+            <div class="work-title">
+              <h3>Netvora Academy</h3>
+              <span class="circle" aria-hidden="true"><svg><use href="#ne"/></svg></span>
+            </div>
+            <p>Platform belajar jaringan komputer dan keamanan sistem dengan materi bertahap dan latihan praktis.</p>
+          </a>
+          <a class="work" href="https://coffe-skill.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <div class="work-cover exhibit" data-model="laptop"><img src="/coffeskill.webp" alt="Beranda Coffe Skill" width="1080" height="461" loading="lazy"></div>
+            <div class="work-title">
+              <h3>Coffe Skill</h3>
+              <span class="circle" aria-hidden="true"><svg><use href="#ne"/></svg></span>
+            </div>
+            <p>Komunitas belajar teknologi dari Lampung Barat yang mempertemukan peserta dengan mentor lewat kursus dan kegiatan bersama.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="wrap section projects" id="alat" aria-labelledby="projects">
+        <h2 id="projects" class="eyebrow mono">Alat interaktif</h2>
+        <div class="project-list">
+          <button class="project" data-project="file" aria-haspopup="dialog">
+            <span class="art hash exhibit" data-model="chip" aria-hidden="true"></span>
+            <span class="project-info"><strong>Sidik Berkas</strong><span>Hitung dan cocokkan nilai SHA-256 sebuah berkas.</span></span>
+            <span class="circle"><svg><use href="#ne"/></svg></span>
+          </button>
+          <button class="project" data-project="url" aria-haspopup="dialog">
+            <span class="art url exhibit" data-model="cable" aria-hidden="true"></span>
+            <span class="project-info"><strong>Anatomi URL</strong><span>Urai sebuah tautan menjadi bagian-bagiannya.</span></span>
+            <span class="circle"><svg><use href="#ne"/></svg></span>
+          </button>
+        </div>
+      </section>
+      <section class="wrap section music" id="playlist" aria-labelledby="playlist-title">
+        <div class="deck">
+          <h2 class="display" id="playlist-title">Playlist saya<span>.</span></h2>
+          <button type="button" aria-label="Putar playlist Naura" class="exhibit" data-model="tape"></button>
+          <div class="video-box" hidden>
+            <div id="screen"></div>
+            <div class="transport">
+              <button type="button" id="previous" aria-label="Lagu sebelumnya"><svg><use href="#down"/></svg></button>
+              <a id="youtube" target="_blank" rel="noopener noreferrer">Buka di YouTube <svg><use href="#ne"/></svg></a>
+              <button type="button" id="next-track" aria-label="Lagu berikutnya"><svg><use href="#down"/></svg></button>
+              <button type="button" id="stop-music" aria-label="Tutup pemutar"><svg><use href="#close"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="songs">
+          <div class="mix-head mono"><span>NGA / Mixtape 01</span><span>06 lagu</span></div>
+          <ol id="tracks"></ol>
+          <p class="music-status" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <footer id="kontak">
+      <div class="wrap">
+        <h2 class="eyebrow mono">Kontak</h2>
+        <a class="exhibit" data-model="send" href="mailto:fahriazhar148@gmail.com" aria-label="Kirim email ke Naura"></a>
+        <p>Mari terhubung<span>.</span></p>
+        <div class="email">
+          <a href="mailto:fahriazhar148@gmail.com" id="email">fahriazhar148@gmail.com <svg><use href="#ne"/></svg></a>
+          <button id="copy" type="button" title="Salin email" aria-label="Salin alamat email"><svg><use href="#copy-icon"/></svg></button>
+          <span role="status" id="copy-result" class="mono"></span>
+        </div>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/ghifari-azhar/" target="_blank" rel="noopener noreferrer">LinkedIn <svg><use href="#ne"/></svg></a>
+          <a href="https://github.com/jonalexanderhere" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#ne"/></svg></a>
+          <a href="https://www.instagram.com/jonobaek" target="_blank" rel="noopener noreferrer">Instagram <svg><use href="#ne"/></svg></a>
+        </div>
+        <div class="credit">
+          <small>© <span id="year"></span> Naura Ghifari Azhar</small>
+          <a class="scroll mono" href="#beranda">Kembali ke atas <span class="circle"><svg><use href="#down"/></svg></span></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="library" aria-labelledby="library-title">
+      <div class="library-head">
+        <h2 id="library-title">Arsip prestasi<span>.</span></h2>
+        <button type="button" class="circle close-archive" aria-label="Tutup arsip"><svg><use href="#close"/></svg></button>
+      </div>
+      <div class="archive-toolbar">
+        <div class="archive-filters" role="group" aria-label="Kategori sertifikat"></div>
+        <input type="search" id="find-doc" aria-label="Cari sertifikat" placeholder="Cari nama, acara, atau tahun">
+      </div>
+      <div class="archive-grid"></div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="file-title">
+      <div class="viewer-head">
+        <button class="image-zoom" type="button" aria-pressed="false">Perbesar</button>
+        <p class="mono" id="file-position"></p>
+        <button class="circle close-archive" aria-label="Tutup pratinjau" type="button"><svg><use href="#close"/></svg></button>
+      </div>
+      <div class="paper"><img alt="" draggable="false"></div>
+      <div class="viewer-nav">
+        <button type="button" class="circle prev" aria-label="Sertifikat sebelumnya"><svg><use href="#down"/></svg></button>
+        <div aria-live="polite"><h2 id="file-title"></h2><p id="issuer"></p></div>
+        <button type="button" class="circle next" aria-label="Sertifikat berikutnya"><svg><use href="#down"/></svg></button>
+      </div>
+    </dialog>
+    <dialog id="demo" aria-labelledby="demo-name">
+      <div class="demo-top">
+        <span class="eyebrow mono">Alat interaktif</span>
+        <button type="button" class="circle" id="exit" aria-label="Tutup"><svg><use href="#close"/></svg></button>
+      </div>
+      <h2 id="demo-name"></h2>
+      <form id="file" hidden>
+        <label for="upload">Pilih berkas hingga 50 MB. Berkas diproses di perangkat ini.</label>
+        <input type="file" id="upload">
+        <label for="digest">SHA-256 pembanding <span>(opsional)</span></label>
+        <input type="text" id="digest" placeholder="64 karakter heksadesimal" spellcheck="false" autocomplete="off">
+        <button class="pill" type="submit">Hitung SHA-256 <svg><use href="#ne"/></svg></button>
+        <output id="file-result" aria-live="polite"></output>
+      </form>
+      <form id="url" hidden>
+        <label for="address">Masukkan tautan HTTP atau HTTPS. Alamat ini tidak akan dikunjungi.</label>
+        <input type="text" inputmode="url" id="address" spellcheck="false" autocomplete="off" value="https://contoh.id/catatan?topik=web#intro">
+        <button class="pill" type="submit">Urai URL <svg><use href="#ne"/></svg></button>
+        <output id="url-result" aria-live="polite"></output>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

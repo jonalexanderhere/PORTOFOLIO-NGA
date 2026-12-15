@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+ <defs>
+  <linearGradient id="orange" x2="1" y2="1">
+    <stop stop-color="#ff713a"/><stop offset=".6" stop-color="#ff5012"/><stop offset="1" stop-color="#dc3c00"/>
+  </linearGradient>
+  <linearGradient id="disk" x2=".8" y2="1">
+    <stop stop-color="#4b4744"/><stop offset="1" stop-color="#151416"/>
+  </linearGradient>
+  <linearGradient id="steel">
+    <stop stop-color="#aaa9a6"/><stop offset=".25" stop-color="#f4f4f2"/><stop offset=".74" stop-color="#a7a8a8"/><stop offset=".89" stop-color="#e7e5dc"/><stop offset="1" stop-color="#8d8d8c"/>
+  </linearGradient>
+  <filter id="shadow" x="-.5" y="-.5" width="2" height="2"><feDropShadow dx="8" dy="17" stdDeviation="14" flood-color="#471a05" flood-opacity=".6"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <path fill="url(#orange)" d="M0 0h600v400H0z"/>
+ <g filter="url(#shadow)" transform="rotate(-14 300 200)">
+   <path fill="#171617" stroke="#171617" stroke-width="5" d="M171 63h237l23 22v246q0 7-7 7H175q-7 0-7-7V68z"/>
+   <path fill="url(#disk)" stroke="#4e4a44" d="M170 59h237l22 22v245q0 6-6 6H174q-6 0-6-6V65z"/>
+   <path fill="#1b191a" d="M212 59h175v97q0 7-8 7H219q-7 0-7-7Z"/>
+   <path fill="#292627" d="M214 60h171v95q0 6-8 6H222q-8 0-8-6Z"/>
+   <path fill="url(#steel)" fill-rule="evenodd" d="M242 59h143v96q0 5-5 5H247q-5 0-5-5Zm89 13h35v75h-35Z"/>
+   <rect x="195" y="178" width="207" height="151" rx="6" fill="#141313"/>
+   <rect x="198" y="181" width="201" height="148" rx="4" fill="#eeeadc"/>
+   <path fill="#ff520e" d="M198 183h201v28H198z"/>
+   <path fill="none" stroke="#999586" d="M212 248h173m-173 23h173m-173 23h173"/>
+   <path fill="#171618" d="M175 304h14v15h-14zm232 0h14v15h-14z"/>
+   <path fill="#ff520f" d="M177 306h10v11h-10zm232 0h10v11h-10z"/>
+   <path fill="none" stroke="#b6b2a9" stroke-width="2" d="m181 94 7-10 7 10z"/>
+   <g font-family="monospace" fill="#1c1b1a" font-weight="700">
+    <text x="209" y="203" font-size="17">NGA / DATA</text>
+    <text x="210" y="242" font-size="24">SHA-256</text>
+    <text x="348" y="320" font-size="13">01-A</text>
+   </g>
+ </g>
+ <rect filter="url(#grain)" width="100%" height="100%" opacity=".13"/>
+</svg>

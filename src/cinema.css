@@ -1,0 +1,234 @@
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #24160e 0%, #0b0908 68%, #030303);
+  color: #ff8a45;
+  font:
+    500 clamp(12px, 1.2vw, 16px) / 1.7 'Courier New',
+    monospace;
+  text-shadow: 0 0 9px #ff5c2299;
+  animation: bootExit 2.35s both;
+}
+#boot:after,
+#boot:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#boot:after {
+  background: repeating-linear-gradient(transparent 0 2px, #0003 2px 4px);
+}
+#boot:before {
+  background: linear-gradient(transparent 30%, #ff864515 50%, transparent 70%);
+  animation: sweep 1.9s linear both;
+}
+.boot-monitor {
+  width: min(78vw, 440px);
+  animation: ignite 0.38s both;
+}
+.boot-title {
+  display: flex;
+  align-items: center;
+  gap: 1.45em;
+  padding-bottom: 1.45em;
+  margin-bottom: 1.35em;
+  border-bottom: 1px dashed currentColor;
+}
+.boot-title svg {
+  width: 5.8em;
+  height: 5.3em;
+  filter: drop-shadow(0 0 9px #ff561b66);
+}
+.boot-title strong {
+  display: block;
+  font:
+    bold 3.6em/0.96 'Courier New',
+    monospace;
+  letter-spacing: -0.055em;
+}
+.boot-title small {
+  letter-spacing: 0.12em;
+  font-size: 0.91em;
+}
+.boot-monitor p {
+  animation: post 0.09s steps(1) both;
+  animation-delay: 0.32s;
+}
+.boot-monitor p:nth-of-type(2) {
+  animation-delay: 0.56s;
+}
+.boot-monitor p:nth-of-type(3) {
+  animation-delay: 0.78s;
+}
+.boot-monitor p:nth-of-type(4) {
+  animation-delay: 1s;
+}
+.boot-monitor b {
+  float: right;
+  color: #ffbc7e;
+}
+.boot-meter {
+  margin: 1.2em 0 0.75em;
+  border: 1px solid;
+  padding: 4px;
+}
+.boot-meter i {
+  display: block;
+  height: 1.12em;
+  background: repeating-linear-gradient(90deg, currentColor 0 2.8%, transparent 2.8% 3.33%);
+  animation: loadTape 1.22s steps(30) 0.5s both;
+}
+.boot-command {
+  animation: post 0.01s 1.68s both;
+  font-weight: bold;
+  color: #ffbd82;
+}
+.boot-command span {
+  animation: cursorBlink 0.32s steps(1) infinite;
+}
+#skip-boot {
+  position: absolute;
+  right: 5vw;
+  bottom: 4svh;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.75em;
+}
+@keyframes post {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes loadTape {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes ignite {
+  0% {
+    opacity: 0;
+    transform: scale(0.02, 0.005);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1, 0.009);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateY(-80%);
+  }
+  to {
+    transform: translateY(80%);
+  }
+}
+@keyframes bootExit {
+  0%,
+  81% {
+    opacity: 1;
+    transform: none;
+  }
+  92% {
+    transform: scaleY(0.009);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.04, 0.004);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (max-height: 480px) {
+  .boot-monitor {
+    font-size: 10px;
+    width: min(60vw, 340px);
+  }
+}
+.education {
+  margin-top: 1.65em;
+  padding-left: 1.15em;
+  border-left: 3px solid var(--orange);
+}
+.education .mono {
+  font-size: 12px;
+  margin-bottom: 0.55em;
+  letter-spacing: 0.07em;
+}
+.education strong {
+  display: block;
+  font-size: clamp(20px, 2vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+.education p {
+  margin-top: 0.42em;
+  color: #524f49;
+  font-size: clamp(15px, 1.2vw, 22px);
+}
+.education span:before {
+  content: ' / ';
+  color: #c64210;
+  margin: 0 0.32em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section:not(.records),
+    .records .honors,
+    footer .wrap {
+      animation: sceneEntry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 48%;
+    }
+    @keyframes sceneEntry {
+      from {
+        opacity: 0.25;
+        translate: 0 4.5svh;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+    .records:before,
+    footer {
+      animation: darkCurtain linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+    @keyframes darkCurtain {
+      from {
+        opacity: 0.78;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  }
+  .education.anim-in {
+    transition-delay: 0.12s;
+  }
+}
+@media (max-width: 760px) {
+  .work-cover.live,
+  .art.live {
+    contain: paint;
+  }
+}
