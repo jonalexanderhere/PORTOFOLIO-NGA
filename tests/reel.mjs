@@ -33,27 +33,22 @@ try {
     }
   }
   await observe('shot', [0, 26, 38, 51, 71, 96])
-  await page.click('.chapter button')
-  assert.ok(await page.locator('#library').isVisible())
-  await page.waitForTimeout(550)
-  await page.screenshot({ path: '.test/archive.png' })
-  await page.click('.archive-grid button:first-child')
-  await page.waitForTimeout(550)
-  await page.screenshot({ path: '.test/letter.png' })
-  await page.keyboard.press('Escape')
-  await page.keyboard.press('Escape')
+  await page.click('#open-about')
+  await page.waitForFunction(
+    () =>
+      location.hash === '#tentang' &&
+      Math.abs(document.querySelector('#tentang').getBoundingClientRect().top) < 3,
+  )
+  assert.equal(await page.locator('#library[open]').count(), 0)
+  await page.waitForSelector('.pass.live')
   await page.evaluate(() => document.querySelector('#kontak').scrollIntoView({ behavior: 'instant' }))
   await page.waitForTimeout(250)
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   await page.waitForSelector('.home:not([inert])')
   await page.locator('.home a.scroll').press('Enter')
-  await page.waitForFunction(
-    () => document.activeElement === document.querySelector('.chapter button'),
-    null,
-    {
-      timeout: 9000,
-    },
-  )
+  await page.waitForFunction(() => document.activeElement === document.querySelector('#tentang'), null, {
+    timeout: 9000,
+  })
   console.log('OK: reverse scroll and automatic sequence via Enter')
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   await page.waitForSelector('.home:not([inert])')

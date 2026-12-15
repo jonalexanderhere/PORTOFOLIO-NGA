@@ -18,7 +18,8 @@ Urutan boot, judul, transisi gulir, panel profil, partikel dan arsip memakai `sr
 
 - Saat membuka beranda, simulasi boot CRT berlangsung sekitar 2,25 detik. Tekan **Lewati intro**, gunakan keyboard, atau gulir untuk langsung masuk. Tautan langsung ke bagian lain dan mode pengurangan gerak melewati intro.
 - Transisi antarbagian memakai posisi gulir bawaan browser. Pada layar kecil, resolusi WebGL dibatasi dan dapat diturunkan jika beberapa bingkai terlambat.
-- Gulir dari halaman awal untuk mengikuti disket yang keluar dari komputer, membuka lapisan komponennya, lalu menyatu kembali di samping tombol arsip. Pilih **Gulir ke bawah** untuk memutar adegan otomatis. Gulir manual untuk mengambil alih.
+- Pilih **Jelajahi profil** untuk mengikuti disket dari komputer sampai bagian Tentang. Saat menggulir manual, ketuk disket atau **Buka profil** di akhir adegan. Kartu identitas memakai tali kain 3D yang mengikuti cincin saat kartu diputar.
+- Pilih **Menu OS** atau ketuk layar monitor untuk membuka delapan tujuan. Gunakan angka 0–7, tombol panah dan Enter, atau sentuh pilihan. Escape menutup menu. Guliran menggerakkan komponen model saat memasuki layar. Setelah model diputar manual, sudutnya dipertahankan sampai diatur ulang.
 - Pilih **Sertifikat** untuk langsung membuka galeri. Saring menurut kategori, perbesar pratinjau, atau pindah dokumen dengan geser, tombol panah, dan keyboard.
 - Di bagian **Arsip prestasi**, pilih kategori dan gunakan panah untuk menelusuri tiga dokumen per halaman. Pilih **Buka folder (25)** untuk mencari nama, acara, atau tahun.
 - Ketuk medali untuk memutarnya, map untuk melihat galeri, atau **Send** untuk membuka aplikasi email. Kedua laptop membuka proyek masing-masing.
@@ -27,7 +28,7 @@ Urutan boot, judul, transisi gulir, panel profil, partikel dan arsip memakai `sr
 - Saat YouTube diputar, panel menampilkan visual berdasarkan waktu putar. **Spektrogram audio** tersedia di peramban yang mendukung berbagi audio tab. Pilih tab situs ini dengan audio aktif. Trek video langsung dihentikan. Audio tab hanya dianalisis secara lokal melalui Web Audio. Hentikan analisis atau tutup pemutar untuk mengakhiri akses.
 - Judul dan artis dikirim ke [LRCLIB](https://lrclib.net/docs) saat lagu diputar. Lirik sinkron dipilih bila durasi cocok, dengan lirik teks sebagai cadangan. Negoro Angin memakai referensi teks versi Denny Caknan. Gunakan **Impor LRC** jika versi remix berbeda. LRC disimpan di memori tab sampai halaman dimuat ulang.
 - Seret komputer untuk memutar. Gunakan tombol di bawahnya untuk kembali ke sudut semula.
-- Klik atau ketuk komputer untuk beralih antara tengkorak piksel, globe, dan sapaan.
+- Klik atau ketuk bodi komputer untuk beralih antara tengkorak piksel, globe, dan sapaan.
 - Dengan keyboard, fokuskan komputer lalu gunakan panah kiri dan kanan, Enter, atau Home.
 - Tombol suara mengaktifkan efek audio buatan Web Audio. Secara bawaan suara mati.
 - WebGL 2 menampilkan model interaktif. Jika tidak tersedia, halaman menampilkan gambar model yang sama. Preferensi pengurangan gerak menghentikan animasi otomatis.
@@ -49,6 +50,7 @@ Gunakan Node.js 22.12+ atau 24. Jalankan `npm ci` saat pertama kali menyiapkan p
 | `npm run preview` | Pratinjau lokal hasil build |
 | `npm run standalone` | Perbarui `Portofolio-Naura.html` setelah mengedit kode |
 | `npm test` | Uji hasil build dengan Chrome lewat Playwright |
+| `node tests/terminal.mjs` | Uji navigasi monitor, profil, dan pintasan keyboard di desktop dan ponsel |
 | `node tests/boot.mjs` | Uji intro, tautan langsung, pendidikan, dan pengurangan gerak di port 5173 |
 | `node tests/phone-speed.mjs` | Ukur interval bingkai di Chrome dengan simulasi ponsel dan perender perangkat lunak |
 | `node tests/reel.mjs` | Uji animasi gulir di desktop dan ponsel dengan server pengembangan aktif pada port 5173 |

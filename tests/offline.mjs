@@ -14,7 +14,7 @@ try {
   await page.waitForSelector('.stage.ready', { timeout: 10000 })
   await page.waitForTimeout(2100)
   await page.screenshot({ path: '.test/offline.png' })
-  await page.locator('.stage').click()
+  await page.locator('.stage').press('Enter')
   assert.ok((await page.textContent('#now')).includes('Globe'))
   await page.click('nav [data-archive]')
   await page.locator('img[src]').evaluateAll((pictures) =>

@@ -31,6 +31,9 @@ export function mountStudio(container, onChange) {
   renderer.shadowMap.needsUpdate = true
   renderer.shadowMap.type = T.PCFShadowMap
   scene.add(model)
+  let zoom = 0,
+    destination = 0
+  const terminal = document.querySelector('#terminal')
   const reel = scrollReel(container, scene, reduce, wake)
   let shadowPose = 0
   let missedFrames = 0,
@@ -68,7 +71,16 @@ export function mountStudio(container, onChange) {
       .add(look)
     camera.lookAt(look)
     key.position.y = 0.214 - (reduce.matches ? 0 : Math.max(0, 0.057 - 0.26 * (elapsed - flash)))
-    const progress = reel?.frame(camera, model, look, dt, { angle, pitch, distance: d }) ?? 0
+    zoom = reduce.matches ? 0 : T.MathUtils.damp(zoom, destination, 8, dt)
+    if (Math.abs(zoom - destination) < 0.001) zoom = destination
+    display.showMenu(zoom > 0.46, elapsed)
+    const progress =
+      reel?.frame(camera, model, look, dt, {
+        angle,
+        pitch,
+        distance: d,
+        zoom: T.MathUtils.smoothstep(zoom, 0, 1),
+      }) ?? 0
     const pose = progress > 0.15 ? (compact ? Math.round(progress * 40) : progress) : 0
     if (pose !== shadowPose || reel?.dragging) {
       shadowPose = pose
@@ -162,6 +174,21 @@ export function mountStudio(container, onChange) {
     pointer = null
   })
   container.addEventListener('click', (e) => {
+    if (!moved && e.detail) {
+      const rect = canvas.getBoundingClientRect()
+      const ray = new T.Raycaster()
+      ray.setFromCamera(
+        new T.Vector2(
+          (2 * (e.clientX - rect.left)) / rect.width - 1,
+          1 - (2 * (e.clientY - rect.top)) / rect.height,
+        ),
+        camera,
+      )
+      if (ray.intersectObject(model, true)[0]?.object === display.tube) {
+        document.querySelector('.home .os-launch').click()
+        return
+      }
+    }
     if (!moved || e.detail === 0) change()
     moved = false
   })
@@ -192,11 +219,17 @@ export function mountStudio(container, onChange) {
     }
   })
 
+  terminal.addEventListener('camera', (e) => {
+    destination = e.detail ? 1 : 0
+    if (!visible || reduce.matches) zoom = destination = 0
+    wake()
+  })
   const resize = new ResizeObserver(size)
   resize.observe(container)
   const visibility = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
     if (visible) {
+      if (!terminal.open) zoom = destination = 0
       lastFrame = 0
       size()
       wake()

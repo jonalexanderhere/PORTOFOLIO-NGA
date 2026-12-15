@@ -83,15 +83,16 @@
           </div>
           <div class="machine">
             <div class="orbit-art" aria-hidden="true"><i></i><b></b></div>
-            <div class="stage" tabindex="0" role="button" aria-label="Komputer retro 3D. Klik atau tekan Enter untuk mengganti tampilan layar. Seret atau gunakan panah kiri dan kanan untuk memutar. Tekan Home untuk mengembalikan sudut.">
+            <div class="stage" tabindex="0" role="button" aria-label="Komputer retro 3D. Klik monitor untuk membuka menu. Klik bodi komputer atau tekan Enter untuk mengganti tampilan layar. Seret atau gunakan panah kiri dan kanan untuk memutar. Tekan Home untuk mengembalikan sudut.">
               <canvas aria-hidden="true"></canvas>
             </div>
             <span class="sr-only" id="now" role="status"></span>
           </div>
         </div>
         <div class="bottom">
-          <a class="scroll mono" href="#tentang"><span class="circle"><svg><use href="#down"/></svg></span> Gulir ke bawah</a>
+          <a class="scroll mono" href="#tentang"><span class="circle"><svg><use href="#down"/></svg></span> Jelajahi profil</a>
           <button type="button" class="mono" id="tour" title="Atur ulang semua sudut 3D">↺ Reset 3D</button>
+          <button type="button" class="mono os-launch" aria-haspopup="dialog" aria-controls="terminal"><span>&gt;_</span> Menu OS</button>
           <button class="hint mono" id="view" type="button" aria-label="Kembalikan sudut pandang komputer">
             <svg><use href="#turn"/></svg><span>Seret untuk memutar</span>
           </button>
@@ -103,16 +104,16 @@
       </section>
       <div class="chapter wrap" aria-hidden="true" inert>
         <div>
-          <p class="mono"><span class="archive-mark"></span> 25 dokumen</p>
-          <h2>Arsip<br>Prestasi<span>.</span></h2>
-          <button type="button" class="pill" data-archive>Lihat Sertifikat <svg><use href="#ne"/></svg></button>
+          <p class="mono"><span class="archive-mark"></span> 01 / Profil</p>
+          <h2>Tentang<br>Saya<span>.</span></h2>
+          <button type="button" class="pill" id="open-about">Buka profil <svg><use href="#ne"/></svg></button>
         </div>
       </div>
       <div class="reel" aria-hidden="true"><i></i></div>
       </div>
       </div>
 
-      <section class="wrap section about" id="tentang" aria-labelledby="about">
+      <section class="wrap section about" id="tentang" tabindex="-1" aria-labelledby="about">
         <div class="profile">
           <div class="spec mono">NGA &nbsp;/&nbsp; 01 <span>↔ 360°</span></div>
           <div class="pass exhibit" data-model="pass">
@@ -331,6 +332,21 @@
         </div>
       </div>
     </footer>
+    <button type="button" class="mono os-launch os-jump" aria-label="Menu OS" aria-haspopup="dialog" aria-controls="terminal" hidden><span>&gt;_</span> Menu OS</button>
+    <dialog id="terminal" aria-labelledby="os-title">
+      <div class="os-bar"><h2 id="os-title">NGA_OS</h2><button type="button" id="os-close" aria-label="Tutup menu">×</button></div>
+      <div class="os-links">
+        <a href="#beranda"><small>00</small>Beranda</a>
+        <a href="#tentang"><small>01</small>Tentang</a>
+        <a href="#rekam-jejak"><small>02</small>Rekam jejak</a>
+        <a href="#sertifikat"><small>03</small>Sertifikat</a>
+        <a href="#proyek"><small>04</small>Proyek</a>
+        <a href="#alat"><small>05</small>Alat</a>
+        <a href="#playlist"><small>06</small>Playlist</a>
+        <a href="#kontak"><small>07</small>Kontak</a>
+      </div>
+      <div class="os-line">&gt; <span>pilih bagian</span><i>_</i></div>
+    </dialog>
     <dialog id="library" aria-labelledby="library-title">
       <div class="library-head">
         <h2 id="library-title">Arsip prestasi<span>.</span></h2>

@@ -55,31 +55,39 @@ export function scrollReel(container, scene, reduce, wake) {
   }
   window.addEventListener('scroll', scroll, { passive: true })
 
-  // A single click plays the camera move. Manual scrolling stays native.
-  home.querySelector('.scroll').addEventListener('click', (event) => {
+  const about = document.getElementById('tentang')
+  const openAbout = () => {
+    if (location.hash !== '#tentang') history.pushState(null, '', '#tentang')
+    about.focus({ preventScroll: true })
+    about.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' })
+  }
+  document.querySelector('#open-about').onclick = openAbout
+  let controller
+  function travel(event) {
     if (!enabled || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
     event.preventDefault()
-    const controller = new AbortController()
-    const stop = () => controller.abort()
+    controller?.abort()
+    const trip = (controller = new AbortController())
+    const stop = () => trip.abort()
     for (const name of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide', 'hashchange']) {
-      window.addEventListener(name, stop, { passive: true, signal: controller.signal })
+      window.addEventListener(name, stop, { passive: true, signal: trip.signal })
     }
     const start = performance.now()
     const from = target
-    const update = (now) => {
-      if (controller.signal.aborted) return
+    function update(now) {
+      if (trip.signal.aborted) return
       if (!enabled || document.hidden || !root.classList.contains('motion')) return stop()
       const seconds = (now - start) / 1000
-      // Hold the cutaway long enough to read the two annotations.
-      const progress = blend(from, 0.7, ramp(seconds, 0, 2.65)) + 0.3 * ramp(seconds, 3.12, 4.52)
+      const progress = blend(from, 0.7, ramp(seconds, 0, 2.1)) + 0.3 * ramp(seconds, 2.48, 3.56)
       const top = root.offsetTop + (root.offsetHeight - pin.offsetHeight) * progress
       window.scrollTo({ top, behavior: 'instant' })
-      if (seconds < 4.52) return requestAnimationFrame(update)
+      if (seconds < 4.03) return requestAnimationFrame(update)
       stop()
-      if (event.detail === 0) chapter.querySelector('button').focus({ preventScroll: true })
+      openAbout()
     }
     requestAnimationFrame(update)
-  })
+  }
+  home.querySelector('.scroll').addEventListener('click', travel)
   function resize() {
     desktop = window.innerWidth > 700
     const available = window.innerHeight
@@ -116,16 +124,20 @@ export function scrollReel(container, scene, reduce, wake) {
     drag
   const handle = document.createElement('button')
   handle.className = 'disk-handle mono'
-  handle.textContent = '↔ Seret disket 360°'
+  handle.textContent = '↔ Seret 360° · Ketuk untuk buka profil'
+  let rotated = false
   handle.hidden = true
   pin.append(handle)
   handle.onpointerdown = (e) => {
     if (!e.isPrimary) return
+    rotated = false
     drag = { x: e.clientX, y: e.clientY, yaw, tilt }
     handle.setPointerCapture(e.pointerId)
   }
   handle.onpointermove = (e) => {
     if (!drag || !e.isPrimary) return
+    if (!rotated && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return
+    rotated = true
     yaw = drag.yaw + ((e.clientX - drag.x) * 8) / handle.clientWidth
     tilt = drag.tilt + ((e.clientY - drag.y) * 7) / handle.clientHeight
     wake()
@@ -138,7 +150,7 @@ export function scrollReel(container, scene, reduce, wake) {
     wake()
   }
   handle.onclick = (e) => {
-    if (!e.detail) reset()
+    if (!rotated || !e.detail) openAbout()
   }
   handle.onkeydown = (e) => {
     if (e.key === 'Home') reset()
@@ -159,9 +171,16 @@ export function scrollReel(container, scene, reduce, wake) {
       p,
       cameraTracks,
     )
-    const focus = move - stage
+    const focus = move - stage + manual.zoom * (1 - move)
     if (enabled) {
-      camera.setViewOffset(w, h, x * (1 - focus), y * (1 - focus) + (desktop ? 0 : h * 0.057 * focus), w, h)
+      camera.setViewOffset(
+        w,
+        h,
+        x * (1 - focus),
+        y * (1 - focus) + (desktop ? 0 : h * 0.057 * (move - stage)),
+        w,
+        h,
+      )
     } else if (camera.view?.enabled) camera.clearViewOffset()
     if (p !== drawn) {
       drawn = p
@@ -170,11 +189,11 @@ export function scrollReel(container, scene, reduce, wake) {
       root.style.setProperty('--arrive', arrive)
       root.style.setProperty('--pct', p)
       root.style.setProperty('--annotate', annotate)
-      const archive = p > 0.82
-      chapter.inert = !archive
-      chapter.setAttribute('aria-hidden', String(!archive))
+      const profile = p > 0.82
+      chapter.inert = !profile
+      chapter.setAttribute('aria-hidden', String(!profile))
       home.inert = p > 0.15
-      handle.hidden = !archive
+      handle.hidden = !profile
       hero.style.visibility = p > 0.2 ? 'hidden' : ''
       if (!switched && p > 0.245 && p < 0.4) play('eject')
       switched = p > 0.245
@@ -211,6 +230,16 @@ export function scrollReel(container, scene, reduce, wake) {
       )
       .add(look)
     camera.lookAt(look)
+    if (manual.zoom && enabled) {
+      const z = manual.zoom * (1 - move)
+      const width = Math.min(0.97 * w, 1.13 * h, 960)
+      const distance = (3.06 * h) / (2 * width * Math.tan((camera.fov * Math.PI) / 360))
+      point.set(0, 2.82, 1.48 + distance)
+      camera.position.lerp(point, z)
+      point.set(0, 2.82, 1.48)
+      camera.up.set(0, 1, 0)
+      camera.lookAt(look.lerp(point, z))
+    }
     if (annotate > 0.004) {
       part.updateMatrixWorld()
       camera.updateMatrixWorld()

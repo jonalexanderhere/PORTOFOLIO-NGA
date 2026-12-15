@@ -133,6 +133,7 @@ export function crt(parent, centerY) {
     ctx.stroke()
   }
 
+  let menu = false
   let mode = 0,
     last = -5,
     changed = -2,
@@ -157,10 +158,15 @@ export function crt(parent, centerY) {
     ctx.fillStyle = ctx.strokeStyle = '#fff'
     ctx.shadowBlur = 25
     ctx.shadowColor = '#aaa'
+    if (menu) {
+      ctx.shadowBlur = 0
+      map.needsUpdate = true
+      return
+    }
     if (reading) {
       const loaded = Math.min(16, Math.ceil((progress - 0.074) * 98))
       ctx.font = 'bold 56px monospace'
-      ctx.fillText('> ARSIP_NGA', 150, 256)
+      ctx.fillText('> PROFIL.NGA', 150, 256)
       ctx.lineWidth = 4
       ctx.strokeRect(152, 318, 452, 75)
       for (let n = 0; n < loaded; n++) ctx.fillRect(160 + 27.4 * n, 326, 23, 59)
@@ -181,5 +187,14 @@ export function crt(parent, centerY) {
     return ['Tengkorak piksel', 'Globe digital', 'Halo, dunia'][mode]
   }
   refresh(0)
-  return { refresh, change }
+  return {
+    refresh,
+    change,
+    tube,
+    showMenu(open, t) {
+      if (menu === open) return
+      menu = open
+      refresh(t, true)
+    },
+  }
 }

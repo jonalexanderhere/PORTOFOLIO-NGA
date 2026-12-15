@@ -54,7 +54,7 @@ for (const [side, selector] of Object.entries(planes)) {
 }
 
 // Native dialogs retain their focus trap and open/close immediately.
-for (const dialog of document.querySelectorAll('dialog')) {
+for (const dialog of document.querySelectorAll('dialog:not(#terminal)')) {
   let effects = []
   new MutationObserver(() => {
     effects.forEach((effect) => effect.cancel())

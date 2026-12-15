@@ -1,3 +1,4 @@
+import { motion } from '../tour'
 import { getImage } from '../archive'
 import * as T from 'three'
 import { lights } from './materials'
@@ -32,6 +33,18 @@ export function mountExhibits() {
   function update() {
     request = 0
     if (paused || document.querySelector('dialog[open]')) return
+    // Scrub only visible, untouched objects. Quantize poses to cap GPU work on phones.
+    if (!motion.matches)
+      for (const item of items.values()) {
+        if (!item.on || item.manual || !item.model) continue
+        const r = item.el.getBoundingClientRect()
+        const distance = Math.min(innerHeight * 0.62, Math.max(innerHeight * 0.32, r.height * 1.15))
+        const steps = compact ? 32 : 90
+        const entry = Math.round(steps * T.MathUtils.smoothstep(innerHeight - r.top, 0, distance)) / steps
+        if (entry === item.entry) continue
+        item.entry = entry
+        item.invalid = true
+      }
     for (const item of items.values()) {
       if (!item.on || !item.model || !item.invalid) continue
       const { el, canvas, ctx, model, yaw, pitch } = item
@@ -50,11 +63,15 @@ export function mountExhibits() {
       const { group, extent, width, pose } = model
       group.userData.clock = 0
       group.position.set(0, 0, 0)
-      pose(0.54, 0, 0, 0)
+      const entry = motion.matches ? 1 : (item.entry ?? 1)
+      const sway = model.tension ? 0.39 * Math.sin(entry * Math.PI * 2) * (1 - entry) : 0
+      pose(0.54 * entry, 0, 0, 0, sway)
       group.rotation.y += yaw
       group.rotation.x += pitch
       group.position.z -= Math.abs(Math.sin(yaw)) * 0.84 + Math.abs(Math.sin(pitch)) * 1.7
-      scene.add(group)
+      model.tension?.(sway)
+      const subject = model.rig || group
+      scene.add(subject)
       camera.aspect = w / h
       camera.position.z =
         Math.max(extent, width / camera.aspect) / (2 * Math.tan((camera.fov * Math.PI) / 360))
@@ -62,7 +79,7 @@ export function mountExhibits() {
       renderer.setViewport(0, 0, w, h)
       renderer.setScissor(0, 0, w, h)
       renderer.render(scene, camera)
-      scene.remove(group)
+      scene.remove(subject)
       ctx.clearRect(0, 0, w, h)
       ctx.drawImage(renderer.domElement, 0, maxHeight - h, w, h, 0, 0, w, h)
       el.classList.add('live')
@@ -135,6 +152,7 @@ export function mountExhibits() {
     region.setAttribute('aria-describedby', 'turn-help')
     let dragged = false
     function turn(yaw, pitch) {
+      item.manual = !!(yaw || pitch)
       item.yaw = yaw
       item.pitch = pitch
       item.invalid = true
@@ -192,6 +210,14 @@ export function mountExhibits() {
     if (el.dataset.model === 'token') el.onclick = () => turn(item.yaw + Math.PI, item.pitch)
     el.addEventListener('reset-angle', () => turn(0, 0))
   }
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!motion.matches) schedule()
+    },
+    { passive: true },
+  )
+  motion.addEventListener('change', changed)
   const modal = new MutationObserver(changed)
   for (const dialog of document.querySelectorAll('dialog'))
     modal.observe(dialog, { attributes: true, attributeFilter: ['open'] })

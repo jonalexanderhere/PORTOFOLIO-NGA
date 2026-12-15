@@ -10,6 +10,7 @@ import './kinetic'
 import './fx'
 import './edition.css'
 import './transitions'
+import './terminal'
 import { play } from './audio'
 
 const $ = (selector) => document.querySelector(selector)
@@ -45,7 +46,7 @@ import('./studio/studio')
       const text = away
         ? 'Atur ulang posisi'
         : (stage.matches(':hover') && matchMedia('(hover:hover)').matches) || hint.matches(':hover')
-          ? 'Klik untuk ganti layar'
+          ? 'Ganti layar'
           : 'Seret untuk memutar'
       hint.querySelector('span').textContent = text
       hint.setAttribute(

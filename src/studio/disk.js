@@ -85,20 +85,20 @@ function sticker() {
     }
     c.fillStyle = '#faf7e9'
     c.font = 'bold 46px monospace'
-    c.fillText('NGA  /  PERSONAL ARCHIVE', 239, 82)
+    c.fillText('NGA  /  PERSONAL PROFILE', 239, 82)
     c.fillText('1.44 MB', 959, 82)
     c.fillStyle = '#131312'
     c.font = '900 272px Anton, Arial'
-    c.fillText('ARSIP', 39, 456)
+    c.fillText('PROFIL', 39, 456, 815)
     c.font = '400 295px Anton, Arial'
     c.textAlign = 'right'
-    c.fillText('25', 1152, 456)
+    c.fillText('01', 1152, 456)
     c.textAlign = 'left'
     c.fillRect(45, 507, 1110, 6)
     c.font = 'bold 43px monospace'
     c.fillText('NAURA GHIFARI AZHAR', 45, 587)
     c.font = '34px monospace'
-    c.fillText('SERTIFIKAT  +  APRESIASI', 46, 658)
+    c.fillText('CYBER ENTHUSIAST', 46, 658)
     for (let i = 731; i < 1150; ) {
       const thick = 2 + Math.floor(4 * (1 + Math.sin(i * i)))
       c.fillRect(i, 553, thick, 103)

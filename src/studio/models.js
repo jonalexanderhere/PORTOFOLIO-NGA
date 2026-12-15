@@ -1,3 +1,4 @@
+import { lanyard } from './lanyard'
 import * as T from 'three'
 import { box, mesh, pipe, print, batch, texture } from './geometry'
 
@@ -127,20 +128,37 @@ export function createModels() {
     band(holder, steel, 0.216, 0.022, 0.19, 0, 2.112)
     cylinder(holder, steel, 0.084, 0.06, 0, 1.722, 0.215)
     cylinder(holder, coal, 0.034, 0.064, 0, 1.722, 0.216)
+    plate(holder, coal, 0.36, 0.24, 0.12, 0, 2.35, 0.16, 0.035)
+    plate(holder, steel, 0.37, 0.055, 0.135, 0, 2.32, 0.16, 0.02)
+    const back = label(holder, 2.16, 3, 0, 0, -0.067, (c, w, h) => {
+      c.fillStyle = ink
+      c.fillRect(0, 0, w, h)
+      c.fillStyle = red
+      c.fillRect(0, 0, w, 24)
+      c.font = 'italic 900 162px Arial'
+      c.fillText('NGA', 45, 212)
+      c.fillStyle = white
+      c.font = 'bold 44px monospace'
+      c.fillText('FOUNDER', 45, 373)
+      c.font = '36px monospace'
+      c.fillText('PhoenixCySec', 45, 440)
+      c.fillText('Inspira Tech', 45, 495)
+      c.font = 'bold 44px monospace'
+      c.fillText('MEMBER', 45, 627)
+      c.font = '36px monospace'
+      c.fillText('Lampung CySec', 45, 692)
+      barcode(c, 45, 867, 665, 108)
+    })
+    back.rotation.y = Math.PI
     batch(holder)
     return {
       group,
-      extent: 4.57,
-      width: 3.34,
-      pose(p, x, y) {
-        const k = curve(p, 0.03, 0.87)
-        group.rotation.set(
-          0.065 - 0.16 * y,
-          mix(-0.68, 0.4, k) + 0.51 * x,
-          0.16 * Math.sin(7 * k + 0.12) - 0.06 - 0.05 * x,
-          'YXZ',
-        )
-        group.position.y = -0.05 * (1 - curve(p, 0, 0.4))
+      ...lanyard(group),
+      extent: 5.76,
+      width: 3.72,
+      pose(p, x, y, hover, sway = 0) {
+        group.rotation.set(0.065, 0.18, -0.132 + sway, 'YXZ')
+        group.position.set(-sway * 0.6, -0.64, 0)
       },
     }
   }

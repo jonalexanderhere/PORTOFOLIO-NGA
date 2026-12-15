@@ -22,7 +22,8 @@ try {
   await page.evaluate(() => document.fonts.ready)
   const stage = page.locator('.stage')
   await page.screenshot({ path: '.test/desktop.png' })
-  await stage.click()
+  const area = await stage.boundingBox()
+  await stage.click({ position: { x: area.width * 0.49, y: area.height * 0.7 } })
   assert.match(await page.textContent('#now'), /Globe/)
   await stage.press('Enter')
   assert.match(await page.textContent('#now'), /Halo/)
@@ -176,7 +177,8 @@ try {
   await mobile.waitForSelector('.stage.ready')
   await mobile.waitForTimeout(1700)
   await mobile.screenshot({ path: '.test/mobile.png', scale: 'css' })
-  await mobile.tap('.stage')
+  const touchArea = await mobile.locator('.stage').boundingBox()
+  await mobile.tap('.stage', { position: { x: touchArea.width * 0.5, y: touchArea.height * 0.7 } })
   assert.match(await mobile.textContent('#now'), /Globe/)
   await mobile.tap('.menu')
   await mobile.tap('nav a[href="#rekam-jejak"]')
@@ -205,7 +207,10 @@ try {
   console.log('OK: touch, mobile menu, project')
   await mobile.close()
 
-  const fallback = await browser.newPage({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' })
+  const fallback = await browser.newPage({
+    viewport: { width: 1024, height: 768 },
+    reducedMotion: 'reduce',
+  })
   configure(fallback)
   await fallback.addInitScript(() => {
     const context = HTMLCanvasElement.prototype.getContext
