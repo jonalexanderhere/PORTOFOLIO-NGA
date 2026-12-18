@@ -25,13 +25,13 @@ try {
       }),
     ),
   )
-  assert.equal(await page.locator('img[src^="data:"]').count(), 33)
+  assert.equal(await page.locator('img[src^="data:"]').count(), 34)
   await page.keyboard.press('Escape')
   for (const el of await page.locator('.exhibit').all()) {
     await el.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }))
     await page.waitForFunction((node) => node.matches('.live'), await el.elementHandle(), { timeout: 12000 })
   }
-  assert.equal(await page.locator('.exhibit.live canvas:not(.poster)').count(), 10)
+  assert.equal(await page.locator('.exhibit.live canvas:not(.poster)').count(), 11)
   assert.deepEqual(errors, [])
   console.log('OK: standalone, offline, interactive')
 } finally {

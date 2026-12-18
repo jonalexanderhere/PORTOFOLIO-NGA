@@ -6,7 +6,7 @@ try {
  await page.goto('http://127.0.0.1:5173/')
  await page.waitForSelector('.exhibit canvas')
  const exhibits=await page.locator('.exhibit').all()
- assert.equal(exhibits.length,10)
+ assert.equal(exhibits.length,11)
  for(const node of exhibits){
    const name=await node.getAttribute('data-model')
    await node.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))

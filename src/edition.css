@@ -336,7 +336,20 @@ footer p {
   border-radius: 8px;
 }
 .works .work-list {
-  gap: 2vw;
+  grid-template-columns: 1fr;
+  gap: max(32px, 2vw);
+}
+.works .work-cover[data-poster="celahlab"] {
+  background: radial-gradient(ellipse at 50% 15%, #dba3ad, #865c81 60%, #493955);
+}
+@media (min-width: 901px) {
+  .works .work-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2vw;
+  }
+  .work-list .work-title h3 {
+    font-size: clamp(21px, 2.12vw, 40px);
+  }
 }
 .work .work-title {
   margin-top: 1.2em;

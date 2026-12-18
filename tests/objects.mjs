@@ -62,7 +62,7 @@ try {
       console.log('OK', size, id)
     }
   }
-  assert.equal(await page.locator('.exhibit.live').count(), 10)
+  assert.equal(await page.locator('.exhibit.live').count(), 11)
   assert.equal(
     await page.getAttribute('[data-model=send]', 'href'),
     await page.getAttribute('#email', 'href'),

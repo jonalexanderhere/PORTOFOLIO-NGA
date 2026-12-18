@@ -126,6 +126,7 @@ try {
   assert.deepEqual(outbound, [
     'https://hunters-bice.vercel.app/',
     'https://netvoraacademy.vercel.app/',
+    'https://www.celahlab.my.id/',
     'https://coffe-skill.vercel.app/',
     'https://lrclib.net/',
     'https://www.linkedin.com/in/ghifari-azhar/',
@@ -134,7 +135,7 @@ try {
   ])
   await page.locator('.work img').evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())))
   await page.screenshot({ path: '.test/works.png' })
-  console.log('OK: photo, records, 3 projects and 3 social profiles')
+  console.log('OK: photo, records, 4 projects and 3 social profiles')
   await page.click('[data-project=url]')
   await page.click('#url button')
   assert.match(await page.textContent('#url-result'), /contoh\.id/)
@@ -222,7 +223,7 @@ try {
   await fallback.goto(url)
   await fallback.waitForSelector('.stage.static')
   await fallback.waitForSelector('.poster')
-  assert.equal(await fallback.locator('.exhibit.live .poster').count(), 10)
+  assert.equal(await fallback.locator('.exhibit.live .poster').count(), 11)
   assert.ok(await fallback.locator('#view').isHidden())
   await fallback.screenshot({ path: '.test/static.png' })
   await fallback.locator('details').evaluateAll((items) => items.forEach((item) => (item.open = true)))

@@ -32,6 +32,7 @@ for (const name of [
   'hunters.png',
   'ghifari.webp',
   'netvora.webp',
+  'celahlab.webp',
   'coffeskill.webp',
 ]) {
   const mime = name.endsWith('.svg') ? 'image/svg+xml' : name.endsWith('.png') ? 'image/png' : 'image/webp'

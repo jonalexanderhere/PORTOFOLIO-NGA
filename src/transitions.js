@@ -6,7 +6,7 @@ import { motion } from './tour'
 const planes = {
   left: '.bio, .hall-head, .recognition, .certificates .side, .work-list .work:first-child, .project:first-child, .deck, footer .wrap',
   right: '.profile, [data-model=token], .shelf, .work-list .work:last-child, .project:last-child, .songs',
-  center: '.highlights, .records details, .works .featured',
+  center: '.highlights, .records details, .works .featured, .work-list .work:nth-child(2)',
 }
 const nativeTimeline =
   CSS.supports('animation-timeline: view()') &&

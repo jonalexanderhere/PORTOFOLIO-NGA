@@ -57,7 +57,7 @@ Gunakan Node.js 22.12+ atau 24. Jalankan `npm ci` saat pertama kali menyiapkan p
 | `node tests/boot.mjs` | Uji intro, tautan langsung, pendidikan, dan pengurangan gerak di port 5173 |
 | `node tests/phone-speed.mjs` | Ukur interval bingkai di Chrome dengan simulasi ponsel dan perender perangkat lunak |
 | `node tests/reel.mjs` | Uji animasi gulir di desktop dan ponsel dengan server pengembangan aktif pada port 5173 |
-| `node tests/objects.mjs` | Uji sepuluh objek, interaksi, serta tata letak di port 5173 |
+| `node tests/objects.mjs` | Uji sebelas objek, interaksi, serta tata letak di port 5173 |
 | `node tests/transitions.mjs` | Uji perspektif dua arah, posisi baca, dialog, dan pengurangan gerak di port 5173 |
 | `node tests/motion.mjs` | Bandingkan bingkai animasi saat halaman diam dan uji mode pengurangan gerak |
 | `node tests/monitor.mjs` | Uji pemutar simulasi, sinkronisasi LRC, dan spektrogram dengan nada uji |
@@ -68,6 +68,6 @@ Edit teks dan kontak di `index.html`. Tampilan terbaru diatur di `src/edition.cs
 
 Kedua demo ada di `src/demos.js`. Sidik Berkas menghitung SHA-256 di perangkat pengunjung untuk berkas hingga 50 MB. Anatomi URL menggunakan parser bawaan browser tanpa membuka tautan. Keduanya bekerja tanpa server aplikasi.
 
-Model bagian bawah dibuat dalam `src/studio/models.js`. Satu perender WebGL di `src/studio/exhibits.js` dipakai bersama untuk sepuluh model. Ukuran tampilnya diatur di `src/objects.css`. Jika model atau foto berubah, jalankan `node tests/illustrations.mjs` saat server pengembangan aktif untuk memperbarui gambar cadangan di `src/posters/` sebelum membuat build. Daftar lagu ada di `src/music.js`, latar bergerak di `src/waves.js`, dan desain Hall of Fame, Hunters, serta playlist di `src/experience.css`.
+Model bagian bawah dibuat dalam `src/studio/models.js`. Satu perender WebGL di `src/studio/exhibits.js` dipakai bersama untuk sebelas model. Ukuran tampilnya diatur di `src/objects.css`. Jika model atau foto berubah, jalankan `node tests/illustrations.mjs` saat server pengembangan aktif untuk memperbarui gambar cadangan di `src/posters/` sebelum membuat build. Daftar lagu ada di `src/music.js`, latar bergerak di `src/waves.js`, dan desain Hall of Fame, Hunters, serta playlist di `src/experience.css`.
 
 Lisensi Three.js dan font disertakan di `public/LICENSES.txt` serta di dalam file HTML luring.

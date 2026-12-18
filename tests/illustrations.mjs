@@ -12,13 +12,13 @@ try {
   await page.waitForSelector('.exhibit canvas', { state: 'attached' })
   await mkdir('src/posters', { recursive: true })
   for (const el of await page.locator('.exhibit').all()) {
-    if (process.argv.length > 2 && !process.argv.slice(2).includes(await el.getAttribute('data-model'))) continue
+    const keys = await el.evaluate(e => [e.dataset.model, e.dataset.poster])
+    if (process.argv.length > 2 && !process.argv.slice(2).some(key => keys.includes(key))) continue
     await el.evaluate((e) => e.scrollIntoView({ behavior: 'instant', block: 'center' }))
     await el.locator('canvas').waitFor({ state: 'visible' })
     await page.waitForFunction((node) => node.matches('.live'), await el.elementHandle())
     const { key, src } = await el.evaluate((e) => ({
-      key:
-        e.dataset.model === 'laptop' && e.closest('a').matches(':last-child') ? 'laptop2' : e.dataset.model,
+      key: e.dataset.poster || e.dataset.model,
       src: e.querySelector('canvas').toDataURL('image/webp', 0.91),
     }))
     if (src.length < 2000) throw Error('Blank ' + key)

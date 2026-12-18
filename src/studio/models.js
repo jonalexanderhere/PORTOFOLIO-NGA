@@ -302,7 +302,7 @@ export function createModels() {
 
   function laptop([image], el) {
     const group = mount()
-    const sign = el.closest('a').matches(':first-child') ? 1 : -1
+    const sign = el.closest('a').matches(':first-child') ? 1 : el.closest('a').matches(':last-child') ? -1 : 0
     const deck = mount(group, 0, -0.69, -0.91)
     plate(deck, gray, 3.8, 0.119, 2.17, 0, -0.041, 1.025, 0.055)
     plate(deck, stone, 3.84, 0.085, 2.19, 0, 0.016, 1.025, 0.04)
